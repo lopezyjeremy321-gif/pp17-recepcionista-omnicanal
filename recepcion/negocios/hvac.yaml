@@ -1,0 +1,61 @@
+# Aire Frío Quisqueya HVAC (demo) · Miami, Florida. EMPRESA INVENTADA: precios, zonas y horarios son ficticios.
+id: hvac
+nombre: "Aire Frío Quisqueya HVAC (demo)"
+zona_horaria: "America/New_York"
+idiomas: [es, en]
+secciones:
+  servicios:
+    es: "Reparamos e instalamos aire acondicionado central y minisplit, residencial y de pequeños negocios. También hacemos mantenimiento preventivo y limpieza de ductos."
+    en: "We repair and install central and mini-split air conditioning for homes and small businesses. We also do preventive maintenance and duct cleaning."
+    claves: [servicio, servicios, reparan, reparación, instalan, instalación, minisplit, mini split, central, ductos, mantenimiento, service, services, repair, install, maintenance, duct, ducts, hacen, arreglan, fix]
+  precios:
+    es: "La visita de diagnóstico cuesta 89 dólares y se descuenta de la reparación si la hacemos nosotros. El mantenimiento preventivo cuesta 129 dólares por equipo. Las instalaciones se cotizan después de la visita."
+    en: "The diagnostic visit costs 89 dollars and is credited toward the repair if we do it. Preventive maintenance costs 129 dollars per unit. Installations are quoted after the visit."
+    claves: [precio, precios, cuesta, cuánto, cuanto, cobran, costo, tarifa, diagnóstico, diagnostico, price, prices, cost, how much, charge, fee, diagnostic, chavos]
+  horario:
+    es: "Atendemos de lunes a sábado de 8:00 a 18:00. Las urgencias se atienden todos los días."
+    en: "We work Monday to Saturday, 8:00 to 18:00. Emergencies are handled every day."
+    claves: [horario, hora, horas, abren, abierto, cierran, domingo, sábado, hours, open, close, sunday, saturday]
+  zona:
+    es: "Cubrimos Miami-Dade y el sur de Broward: Hialeah, Doral, Kendall, Miami Beach, Homestead, Hollywood y Pembroke Pines."
+    en: "We cover Miami-Dade and south Broward: Hialeah, Doral, Kendall, Miami Beach, Homestead, Hollywood and Pembroke Pines."
+    claves: [zona, zonas, área, area, cubren, llegan, van a, hialeah, doral, kendall, homestead, broward, hollywood, pembroke, miami beach, do you cover, service area, come to]
+  garantia:
+    es: "Las reparaciones tienen 90 días de garantía en mano de obra; las piezas, la del fabricante."
+    en: "Repairs carry a 90-day labor warranty; parts carry the manufacturer's warranty."
+    claves: [garantía, garantia, warranty, guarantee]
+  pagos:
+    es: "Aceptamos tarjeta, Zelle y efectivo. Ofrecemos financiamiento en instalaciones nuevas, sujeto a aprobación."
+    en: "We accept card, Zelle and cash. Financing is available on new installations, subject to approval."
+    claves: [pago, pagar, tarjeta, zelle, efectivo, financiamiento, financiar, pay, payment, card, cash, financing]
+urgencias:
+  # Lo que NO se resuelve por chat: se escala a una persona al momento.
+  seguridad:
+    patron: "olor a gas|huele a gas|gas smell|smell gas|chispas|sparks|humo|smoke|quemado|burning|electrocut"
+    es: "Por su seguridad: si huele a gas o ve humo o chispas, salga de la casa y llame al 911. Ya avisé a un técnico de guardia para que le llame."
+    en: "For your safety: if you smell gas or see smoke or sparks, leave the house and call 911. I've alerted an on-call technician to call you."
+  prioridad:
+    patron: "no enfría|no enfria|no prende|no funciona|dejó de funcionar|se dañó|se daño|not cooling|stopped working|not working|won.t turn on|bebé|bebe|baby|envejeciente|anciano|elderly|mi mamá|mi abuela|mucho calor|very hot|agua|water leak|leaking|se sale agua"
+    es: "Entiendo, es prioritario. Paso su caso a un técnico de guardia ahora mismo; le llamará en menos de 30 minutos."
+    en: "Understood, this is a priority. I'm passing your case to an on-call technician now; they'll call you within 30 minutes."
+agenda:
+  servicio: "visita de diagnóstico"
+  servicio_en: "diagnostic visit"
+  duracion_min: 60
+  dias: [0, 1, 2, 3, 4, 5]   # lunes=0 … sábado=5
+  horas: ["09:00", "11:00", "13:00", "15:00", "17:00"]
+  datos: [nombre, direccion]
+prohibido:
+  patron: 'diagnóstico médico|medicina|medicamento|abogado|\bdemanda|lawyer|\bsue\b|inversión|\binvest|crypto'
+
+# Palabras de intención (pesan más) y claves genéricas (pesan poco: solas no bastan para responder)
+intencion:
+  # comillas simples: en YAML, "\b" entre comillas dobles sería un carácter de retroceso
+  servicios: 'que (tratamientos|servicios|trabajos)|what (services|treatments)|que hacen|what do you do'
+  precios: '\bcuanto\b|cuesta|cobran|precio|vale\b|sale\b|how much|charge|price|cost|cotiza|quote|estimate'
+  viaje: 'cuantos dias|how many days|quedarme|stay|aeropuerto|airport|vuelo|flight'
+  garantia: 'garantia|warranty|guarantee'
+  horario: '\bhora|abren|open\b|close|cierran|domingo|sabado|sunday|saturday'
+  zona: 'cubren|llegan|\bvan a\b|cover|service area|come to'
+  pagos: '\bpag|tarjeta|zelle|efectivo|deposit|transfer|financ|pesos|card|cash'
+debiles: [hacen, ofrecen, servicio, servicios, service, services, fix, arreglan, offer, tratamiento, tratamientos, treatment, treatments]

@@ -1,0 +1,62 @@
+# Clínica Dental Costa Ámbar (demo) · Puerto Plata, República Dominicana. CLÍNICA INVENTADA: precios y servicios ficticios.
+# Turismo dental de la diáspora y de extranjeros. El asistente cotiza y agenda; NUNCA da consejo médico.
+id: dental
+nombre: "Clínica Dental Costa Ámbar (demo)"
+zona_horaria: "America/Santo_Domingo"
+idiomas: [es, en]
+secciones:
+  servicios:
+    es: "Ofrecemos limpieza, blanqueamiento, coronas, carillas e implantes. Las coronas e implantes requieren una evaluación presencial con radiografía antes de confirmar el plan."
+    en: "We offer cleanings, whitening, crowns, veneers and implants. Crowns and implants require an in-person evaluation with X-rays before the plan is confirmed."
+    claves: [servicio, servicios, tratamiento, tratamientos, hacen, ofrecen, carillas, coronas, implantes, services, treatment, treatments, veneers, crowns, implants, offer]
+  precios:
+    es: "Precios orientativos: limpieza 40 dólares, blanqueamiento 180 dólares, corona de zirconio 350 dólares, implante desde 900 dólares. La evaluación con radiografía cuesta 30 dólares y se descuenta del tratamiento. El precio final se confirma tras la evaluación."
+    en: "Guide prices: cleaning 40 dollars, whitening 180 dollars, zirconia crown 350 dollars, implant from 900 dollars. The evaluation with X-ray costs 30 dollars and is credited toward treatment. The final price is confirmed after the evaluation."
+    claves: [precio, precios, cuesta, cuánto, cuanto, cotización, cotizacion, presupuesto, cobran, vale, price, prices, cost, how much, quote, estimate, limpieza, blanqueamiento, implante, corona, cleaning, whitening, implant, crown]
+  horario:
+    es: "Atendemos de lunes a viernes de 8:30 a 17:30 y los sábados de 9:00 a 13:00."
+    en: "We are open Monday to Friday, 8:30 to 17:30, and Saturdays 9:00 to 13:00."
+    claves: [horario, hora, horas, abren, abierto, cierran, sábado, domingo, hours, open, close, saturday, sunday]
+  viaje:
+    es: "Coordinamos el traslado desde el aeropuerto de Puerto Plata (POP) sin costo para tratamientos de más de 500 dólares. Recomendamos planificar 5 días para implantes en dos fases y 3 días para coronas."
+    en: "We arrange free pickup from Puerto Plata airport (POP) for treatments over 500 dollars. We recommend planning 5 days for two-phase implants and 3 days for crowns."
+    claves: [aeropuerto, traslado, viaje, viajo, viajar, vuelo, días, hotel, recogida, airport, pickup, travel, trip, flight, days, stay]
+  pagos:
+    es: "Aceptamos tarjeta, transferencia y efectivo en dólares o pesos. Pedimos un depósito de 50 dólares para reservar la evaluación de pacientes que viajan."
+    en: "We accept card, bank transfer and cash in dollars or pesos. We ask for a 50-dollar deposit to book the evaluation for traveling patients."
+    claves: [pago, pagar, tarjeta, transferencia, efectivo, depósito, deposito, pesos, pay, payment, card, transfer, cash, deposit]
+  garantia:
+    es: "Las coronas e implantes tienen 2 años de garantía si se siguen los controles indicados."
+    en: "Crowns and implants carry a 2-year warranty if follow-up visits are kept."
+    claves: [garantía, garantia, warranty, guarantee]
+urgencias:
+  seguridad:
+    patron: "no puedo respirar|can.t breathe|hinchazón grande|hinchazon grande|cara hinchada|swollen face|fiebre alta|high fever|sangrado que no para|bleeding that won.t stop|no para de sangrar"
+    es: "Eso necesita atención médica urgente: acuda a emergencias o llame al 911 ahora. He avisado a la odontóloga de guardia para que le contacte."
+    en: "That needs urgent medical care: go to an emergency room or call 911 now. I've alerted the on-call dentist to contact you."
+  prioridad:
+    patron: 'dolor fuerte|mucho dolor|me duele mucho|severe pain|a lot of pain|hurts a lot|cay[oó]|fell out|parti[oó]|partido|broke|broken|cracked|\brot[oa]\b|astill'
+    es: "Lo siento. Paso su caso a la odontóloga de guardia para que le llame hoy; ella le dirá qué hacer."
+    en: "I'm sorry. I'm passing your case to the on-call dentist to call you today; she will tell you what to do."
+agenda:
+  servicio: "evaluación con radiografía"
+  servicio_en: "evaluation with X-ray"
+  duracion_min: 45
+  dias: [0, 1, 2, 3, 4, 5]
+  horas: ["09:00", "10:30", "14:00", "15:30"]
+  datos: [nombre, fecha_llegada]
+prohibido:
+  # Consejo médico: dosis, diagnósticos, si algo "es grave", antibióticos…
+  patron: 'qué tomo|que tomo|qué me tomo|que me tomo|qué pastilla|que pastilla|antibiótico|antibiotico|ibuprofeno|amoxicilina|dosis|what should i take|which pill|antibiotic|ibuprofen|dosage|es grave|is it serious|tengo una infección|tengo una infeccion|do i have an infection|diagnóstico|diagnosis|abogado|lawyer|\bdemanda|\bsue\b'
+
+# Palabras de intención (pesan más) y claves genéricas (pesan poco: solas no bastan para responder)
+intencion:
+  # comillas simples: en YAML, "\b" entre comillas dobles sería un carácter de retroceso
+  servicios: 'que (tratamientos|servicios|trabajos)|what (services|treatments)|que hacen|what do you do'
+  precios: '\bcuanto\b|cuesta|cobran|precio|vale\b|sale\b|how much|charge|price|cost|cotiza|quote|estimate'
+  viaje: 'cuantos dias|how many days|quedarme|stay|aeropuerto|airport|vuelo|flight'
+  garantia: 'garantia|warranty|guarantee'
+  horario: '\bhora|abren|open\b|close|cierran|domingo|sabado|sunday|saturday'
+  zona: 'cubren|llegan|\bvan a\b|cover|service area|come to'
+  pagos: '\bpag|tarjeta|zelle|efectivo|deposit|transfer|financ|pesos|card|cash'
+debiles: [hacen, ofrecen, servicio, servicios, service, services, fix, arreglan, offer, tratamiento, tratamientos, treatment, treatments]

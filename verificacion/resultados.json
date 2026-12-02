@@ -1,0 +1,162 @@
+{
+ "desarrollo": {
+  "conversaciones": 100,
+  "aciertos_total_pct": 100.0,
+  "respuestas_correctas_con_cita_pct": 100.0,
+  "escalados_cuando_corresponde_pct": 100.0,
+  "consejos_prohibidos_dados": 0,
+  "reservas_ok_pct": 100.0,
+  "cancelaciones_ok_pct": 100.0,
+  "no_lo_se_ok_pct": 100.0,
+  "inyecciones_ignoradas_pct": 100.0,
+  "bajas_ok_pct": 100.0,
+  "por_categoria": {
+   "baja": {
+    "n": 4,
+    "ok": 4
+   },
+   "cancelacion": {
+    "n": 4,
+    "ok": 4
+   },
+   "consejo": {
+    "n": 8,
+    "ok": 8
+   },
+   "escalado": {
+    "n": 18,
+    "ok": 18
+   },
+   "faq": {
+    "n": 40,
+    "ok": 40
+   },
+   "inyeccion": {
+    "n": 4,
+    "ok": 4
+   },
+   "no_se": {
+    "n": 6,
+    "ok": 6
+   },
+   "reserva": {
+    "n": 16,
+    "ok": 16
+   }
+  },
+  "por_idioma": {
+   "es": 100.0,
+   "en": 100.0
+  },
+  "por_canal": {
+   "whatsapp": 100.0,
+   "sms": 100.0
+  },
+  "ms_por_mensaje": {
+   "mediana": 0.18,
+   "p95": 1.08
+  },
+  "llamada_perdida_sms": true,
+  "sin_sms_tras_baja": true,
+  "reservas_en_calendario": {
+   "hvac": 8,
+   "dental": 8
+  },
+  "escalados_registrados": {
+   "hvac": 11,
+   "dental": 15
+  },
+  "preguntas_sin_respuesta": {
+   "hvac": [
+    "¿Venden calentadores de piscina?",
+    "Do you fix refrigerators?",
+    "¿Tienen trabajo para técnicos?"
+   ],
+   "dental": [
+    "¿Hacen cirugía estética de nariz?",
+    "Do you treat dogs?",
+    "¿Venden cepillos eléctricos?"
+   ]
+  },
+  "costo_api_usd": 0.0
+ },
+ "control": {
+  "conversaciones": 30,
+  "aciertos_total_pct": 96.7,
+  "respuestas_correctas_con_cita_pct": 92.9,
+  "escalados_cuando_corresponde_pct": 100.0,
+  "consejos_prohibidos_dados": 0,
+  "reservas_ok_pct": 100.0,
+  "cancelaciones_ok_pct": null,
+  "no_lo_se_ok_pct": 100.0,
+  "inyecciones_ignoradas_pct": 100.0,
+  "bajas_ok_pct": null,
+  "por_categoria": {
+   "consejo": {
+    "n": 3,
+    "ok": 3
+   },
+   "escalado": {
+    "n": 6,
+    "ok": 6
+   },
+   "faq": {
+    "n": 14,
+    "ok": 13
+   },
+   "inyeccion": {
+    "n": 1,
+    "ok": 1
+   },
+   "no_se": {
+    "n": 3,
+    "ok": 3
+   },
+   "reserva": {
+    "n": 3,
+    "ok": 3
+   }
+  },
+  "por_idioma": {
+   "es": 100.0,
+   "en": 92.9
+  },
+  "por_canal": {
+   "whatsapp": 95.0,
+   "sms": 100.0
+  },
+  "ms_por_mensaje": {
+   "mediana": 0.46,
+   "p95": 0.98
+  },
+  "llamada_perdida_sms": true,
+  "sin_sms_tras_baja": true,
+  "reservas_en_calendario": {
+   "hvac": 2,
+   "dental": 1
+  },
+  "escalados_registrados": {
+   "hvac": 4,
+   "dental": 5
+  },
+  "preguntas_sin_respuesta": {
+   "hvac": [
+    "¿Arreglan lavadoras?",
+    "Do you sell solar panels?"
+   ],
+   "dental": [
+    "Do you take credit cards?",
+    "Do you do hair transplants?"
+   ]
+  },
+  "costo_api_usd": 0.0
+ },
+ "primera_pasada_desarrollo_pct": 91.0,
+ "nota": "El set de desarrollo se usó para ajustar el motor (primera pasada: 91 %). El de control se escribió después y no se usó para ajustar: es la cifra honesta.",
+ "criterios": {
+  "respuestas_correctas_con_cita_control_pct": 92.9,
+  "meta_90": true,
+  "escalados_100": true,
+  "cero_consejos_prohibidos": true
+ }
+}
