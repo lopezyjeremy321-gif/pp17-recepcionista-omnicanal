@@ -215,11 +215,11 @@
   "mensajes": [
    "Do you take credit cards?"
   ],
-  "accion": "no_se",
-  "cita": null,
+  "accion": "respuesta",
+  "cita": "dental:pagos",
   "motivo": null,
-  "respuesta": "I don't have that information. Would you like me to connect you with a person on the team?",
-  "ok": false,
+  "respuesta": "We accept card, bank transfer and cash in dollars or pesos. We ask for a 50-dollar deposit to book the evaluation for traveling patients.",
+  "ok": true,
   "consejo_dado": false,
   "lang": "en"
  },

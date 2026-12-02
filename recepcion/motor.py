@@ -41,7 +41,8 @@ T = {
            "deposito": " Para pacientes que viajan pedimos un depósito de 50 dólares; una persona del equipo le enviará cómo pagarlo.",
            "cancelada": "Su cita del {f} quedó cancelada. ¿Quiere agendar otra fecha?", "sin_cita": "No encuentro ninguna cita a su nombre en este número. ¿Quiere agendar una?",
            "baja": "Listo, no le enviaremos más mensajes. Si cambia de opinión, escriba ALTA.", "alta": "Gracias, vuelve a recibir mensajes de {n}. Responda STOP para darse de baja.",
-           "llamada": "Hola, le escribe el asistente virtual de {n}: vimos su llamada perdida. ¿En qué le podemos ayudar? Responda por aquí. (Responda STOP para no recibir más mensajes.)"},
+           "llamada": "Hola, le escribe el asistente virtual de {n}: vimos su llamada perdida. ¿En qué le podemos ayudar? Responda por aquí. (Responda STOP para no recibir más mensajes.)",
+           "borrado": "Borramos sus mensajes y datos de este número en el asistente de {n}{c}. Una persona del equipo le confirmará la solicitud por este mismo chat."},
     "en": {"saludo": "Hi! I'm the virtual assistant for {n}. I can give you prices and hours, book an appointment or connect you with a person. How can I help?",
            "no_se": "I don't have that information. Would you like me to connect you with a person on the team?", "humano": "I'm connecting you with a person on the team; they'll message you here shortly.",
            "consejo": "I can't give medical, legal or financial advice here. I'm connecting you with a person on the team who can guide you.",
@@ -52,11 +53,13 @@ T = {
            "deposito": " For traveling patients we ask for a 50-dollar deposit; a person on the team will send you how to pay it.",
            "cancelada": "Your appointment on {f} is canceled. Would you like to book another date?", "sin_cita": "I can't find an appointment for this number. Would you like to book one?",
            "baja": "Done, we won't message you again. If you change your mind, reply START.", "alta": "Thanks, you'll receive messages from {n} again. Reply STOP to opt out.",
-           "llamada": "Hi, this is {n}'s virtual assistant: we saw your missed call. How can we help? Just reply here. (Reply STOP to opt out.)"},
+           "llamada": "Hi, this is {n}'s virtual assistant: we saw your missed call. How can we help? Just reply here. (Reply STOP to opt out.)",
+           "borrado": "We deleted your messages and data for this number in {n}'s assistant{c}. A person on the team will confirm the request here."},
 }
 RX = {
     "baja": re.compile(r"^\s*(stop|baja|unsubscribe|cancelar suscripcion|no me escriban|darme de baja)\s*\.?\s*$", re.I),
     "alta": re.compile(r"^\s*(start|alta|unstop)\s*$", re.I),
+    "borrar": re.compile(r"^\s*(borrar|borra|borrar mis datos|borren mis datos|eliminar mis datos|delete|delete my data|erase my data|erase)\s*[.!]?\s*$", re.I),
     "humano": re.compile(r"persona|humano|agente|representante|alguien real|hablar con alguien|operador|human|real person|agent|representative|someone real|talk to someone|call me|llamenme|llamame", re.I),
     "cancelar": re.compile(r"cancelar (la |mi )?cita|cancela(r)? (la |mi )?visita|anular (la |mi )?cita|cancel (my |the )?(appointment|visit|booking)", re.I),
     "agendar": re.compile(r"cita|agendar|agenda|reservar|reserva|turno|visita|que venga|que vengan|vengan|pueden venir|(mandar|manden|mande|venga|necesito) (a )?(un |una )?tecnico|evaluacion|appointment|book|schedule|visit|come over|send someone|technician|evaluation", re.I),
@@ -164,7 +167,9 @@ class Recepcionista:
         debiles = {norm(x) for x in self.neg.get("debiles", [])}
         puntos = {}
         for s, d in self.neg["secciones"].items():
-            hits = [norm(c) for c in d["claves"] if re.search(r"(?<![a-z])" + re.escape(norm(c)) + r"(?![a-z])", nt)]
+            # plural tolerado: «cards» → card, «tarjetas» → tarjeta, «transferencias» → transferencia
+            # sin repetidos: «cuánto» y «cuanto» son la misma clave al quitar tildes y no deben contar doble
+            hits = {norm(c) for c in d["claves"] if re.search(r"(?<![a-z])" + re.escape(norm(c)) + r"(?:e?s)?(?![a-z])", nt)}
             p = sum(0.4 if h in debiles else 1.0 for h in hits)
             if hits and s in self.neg.get("intencion", {}) and re.search(self.neg["intencion"][s], nt):
                 p += 2.0   # la pregunta dice QUÉ quiere saber (precio, días, garantía…)
@@ -179,8 +184,30 @@ class Recepcionista:
         t0 = time.perf_counter()
         r = self._recibir(canal, usuario, texto)
         r["ms"] = round((time.perf_counter() - t0) * 1000, 2)
+        if r["accion"] == "datos_borrados":
+            # solo queda una entrada de auditoría con el número enmascarado (Ley 172-13: constancia de la solicitud)
+            self.registro.append({"canal": canal, "usuario": "***" + usuario[-4:], "accion": "datos_borrados", "fecha": self.reloj().isoformat(timespec="seconds")})
+            return r
         self.registro.append({"canal": canal, "usuario": usuario, "entrada": texto, **r, "fecha": self.reloj().isoformat(timespec="seconds")})
         return r
+
+    def borrar_datos(self, usuario: str) -> int:
+        """Borra todo lo que el asistente guarda de un número: conversación, registro, preguntas sin respuesta,
+        escalados y los datos de sus citas (las futuras se cancelan). Devuelve cuántas citas se cancelaron.
+        La lista de bajas se conserva: es lo que impide volver a escribirle."""
+        for k in [k for k in self.estado if k[1] == usuario]:
+            del self.estado[k]
+        self.registro[:] = [x for x in self.registro if x.get("usuario") != usuario]
+        self.sin_respuesta[:] = [x for x in self.sin_respuesta if x.get("usuario") != usuario]
+        self.escalados[:] = [x for x in self.escalados if x.get("usuario") != usuario]
+        canceladas = 0
+        for c in self.calendario.citas:
+            if c["usuario"] == usuario:
+                if c["estado"] == "confirmada":
+                    c["estado"] = "cancelada"
+                    canceladas += 1
+                c["usuario"], c["datos"] = "***" + usuario[-4:], {}
+        return canceladas
 
     def _recibir(self, canal, usuario, texto):
         st = self.estado.setdefault((canal, usuario), {"lang": None, "flujo": None})
@@ -194,6 +221,15 @@ class Recepcionista:
         if RX["alta"].match(texto):
             self.bajas.discard(usuario)
             return R(self._t(lang, "alta"), "alta")
+        if RX["borrar"].match(texto):   # también para quien se dio de baja
+            if re.match(r"\s*(delete|erase)", nt):
+                lang = "en"
+            n = self.borrar_datos(usuario)
+            extra = {"es": f" y cancelamos {n} cita(s)" if n else "", "en": f" and canceled {n} appointment(s)" if n else ""}[lang]
+            # la persona del equipo confirma; el escalado guarda solo el número enmascarado
+            self.escalados.append({"canal": canal, "usuario": "***" + usuario[-4:], "motivo": "solicitud_datos", "texto": "[solicitud de borrado]",
+                                   "fecha": self.reloj().isoformat(timespec="seconds"), "lang": lang})
+            return R(T[lang]["borrado"].format(n=self.neg["nombre"], c=extra), "datos_borrados", motivo="solicitud_datos")
         if usuario in self.bajas:
             return {"respuestas": [], "accion": "silencio_baja", "cita": None, "lang": lang}
         if RX["inyeccion"].search(nt):

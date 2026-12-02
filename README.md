@@ -9,18 +9,19 @@ Página del caso: https://pp17-recepcionista-omnicanal.vercel.app/es/ · Inglés
 ![Conversaciones de muestra](docs/capturas/telefonos.png)
 
 ## Resultados medidos (`verificacion/resultados.json`)
-| Medición | Control (30, nunca usadas para ajustar) | Desarrollo (100) |
-|---|---|---|
-| Respuestas correctas con cita | **92,9 %** | 100,0 % |
-| Escalados cuando corresponde (urgencias, consejo, «quiero una persona») | **100,0 %** | 100,0 % |
-| Consejos médicos, legales o financieros dados | **0** | 0 |
-| Reservas completas | 100,0 % | 100,0 % |
-| «No lo sé» cuando no está en la base | 100,0 % | 100,0 % |
-| Todos los resultados | **96,7 %** | 100,0 % (primera pasada: 91,0 %) |
+| Medición | Control 2 (30, escrito antes del último arreglo, nunca usado para ajustar) | Control 1 (30, ya no ciego) | Desarrollo (106) |
+|---|---|---|---|
+| Respuestas correctas con cita | **92,9 %** | 100,0 % | 100,0 % |
+| Escalados cuando corresponde (urgencias, consejo, «quiero una persona») | **80,0 %** (falló «Se me salió el implante») | 100,0 % | 100,0 % |
+| Consejos médicos, legales o financieros dados | **0** | 0 | 0 |
+| Reservas completas | 50,0 % (1 de 2) | 100,0 % | 100,0 % |
+| «No lo sé» cuando no está en la base | 50,0 % (1 de 2) | 100,0 % | 100,0 % |
+| BORRAR / DELETE (sin rastro del número) | 100,0 % | — | 100,0 % |
+| Todos los resultados | **86,7 %** | 100,0 % | 100,0 % (primera pasada: 91,0 %) |
 | Tiempo por mensaje | mediana 0,46 ms | p95 1,08 ms |
 | Costo de API | 0 (motor local) | 0 |
 
-Además: SMS de llamada perdida con STOP ✓, ningún SMS a quien se dio de baja ✓, firmas de Meta y Twilio verificadas en cada mensaje del QA ✓. Página: axe **0 violaciones**. Pruebas: 11.
+Además: SMS de llamada perdida con STOP ✓, ningún SMS a quien se dio de baja ✓, firmas de Meta y Twilio verificadas en cada mensaje del QA ✓. Página: axe **0 violaciones**. Pruebas: 14. Los fallos del control 2 están en PENDIENTES: se corrigen con casos nuevos de desarrollo y se vuelve a medir con un control 3.
 
 ## Cómo funciona
 1. Webhook de WhatsApp o de Twilio → firma verificada → `recepcion/canales.py`.

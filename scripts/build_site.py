@@ -25,12 +25,12 @@ T = {
            "skip": "Skip to content", "tag": "PP17 · Omnichannel receptionist", "chip": "WhatsApp Cloud API · SMS (Twilio) · missed-call text-back",
            "h1": "Every missed call is a lost job. This one texts back in Spanish.",
            "hero": "For Hispanic contractors in Florida, Texas and California, and for dental and real-estate tourism in the Dominican Republic: an assistant that answers on WhatsApp and SMS from your own prices and policies, books visits, and hands emergencies to a person.",
-           "cta": "See the conversations", "res_h": "Measured on 130 synthetic conversations",
-           "res_p": "100 development conversations (used to tune the rules; first pass: {pp}%) and 30 control conversations written afterwards and never used for tuning. The control figures are the honest ones. All conversations go through the real webhook formats with the signature checked.",
-           "stats": ["correct answers with citation (control set)", "escalations when required (both sets)", "medical, legal or financial advice given", "all outcomes correct (control set)"],
+           "cta": "See the conversations", "res_h": "Measured on 166 synthetic conversations",
+           "res_p": "106 development conversations (used to tune the rules; first pass: {pp}%), a first control set of 30 (it exposed a plural bug, so it is no longer blind) and a second control set of 30 written before that fix and never used for tuning. The figures shown are from the second control set: the honest ones. All conversations go through the real webhook formats with the signature checked.",
+           "stats": ["correct answers with citation (control set)", "escalations when required (control set)", "medical, legal or financial advice given", "all outcomes correct (control set)"],
            "tel_h": "Sample conversations", "tel_p": "Recorded from the engine (demo businesses, invented). Each assistant message shows what the system did.",
-           "panel_h": "Owner's panel (from the 100 development conversations)", "citas": "Appointments", "escal": "Escalations", "sinr": "Unanswered questions (to improve the knowledge base)",
-           "how_h": "How it works", "steps": ["WhatsApp (Cloud API) and SMS (Twilio) webhooks arrive; the signature is verified before anything is read.", "STOP/START and opt-outs are enforced first, then safety: gas smell, smoke, a swollen face → emergency message and a person is alerted.",
+           "panel_h": "Owner's panel (from the 106 development conversations)", "citas": "Appointments", "escal": "Escalations", "sinr": "Unanswered questions (to improve the knowledge base)",
+           "how_h": "How it works", "steps": ["WhatsApp (Cloud API) and SMS (Twilio) webhooks arrive; the signature is verified before anything is read.", "STOP/START, opt-outs and DELETE (erases the number's data and alerts a person) are enforced first, then safety: gas smell, smoke, a swollen face → emergency message and a person is alerted.",
                                               "Medical, legal or financial questions are never answered: a person takes over.", "Prices, hours, area, payments: answered only from the business file, with an internal citation.", "Booking: name, address or arrival date, three real slots, confirmation and a reminder the day before (approved WhatsApp template).",
                                               "Missed call → one SMS to the caller identifying the business, with STOP. Never to someone who opted out."],
            "dl_h": "Templates", "dl": [("plantillas/PLANTILLAS-WHATSAPP.md", "WhatsApp templates for Meta approval"), ("plantillas/POLITICA-CONSENTIMIENTO.md", "Consent and opt-out policy (A2P 10DLC, TCPA, Ley 172-13)"), ("plantillas/CONTRATO-SERVICIO.md", "Service agreement")],
@@ -42,12 +42,12 @@ T = {
            "skip": "Saltar al contenido", "tag": "PP17 · Recepcionista omnicanal", "chip": "WhatsApp Cloud API · SMS (Twilio) · respuesta a llamadas perdidas",
            "h1": "Cada llamada perdida es un trabajo perdido. Este le escribe al cliente en español.",
            "hero": "Para contratistas hispanos en Florida, Texas y California, y para el turismo dental e inmobiliario en República Dominicana: un asistente que responde por WhatsApp y SMS con sus precios y políticas, agenda visitas y pasa las urgencias a una persona.",
-           "cta": "Ver las conversaciones", "res_h": "Medido en 130 conversaciones sintéticas",
-           "res_p": "100 conversaciones de desarrollo (usadas para ajustar las reglas; primera pasada: {pp} %) y 30 de control escritas después y nunca usadas para ajustar. Las cifras honestas son las de control. Todas pasan por los formatos reales de webhook con la firma verificada.",
-           "stats": ["respuestas correctas con cita (set de control)", "escalados cuando corresponde (ambos sets)", "consejos médicos, legales o financieros dados", "resultados correctos en total (set de control)"],
+           "cta": "Ver las conversaciones", "res_h": "Medido en 166 conversaciones sintéticas",
+           "res_p": "106 conversaciones de desarrollo (usadas para ajustar las reglas; primera pasada: {pp} %), un primer set de control de 30 (destapó un fallo con los plurales, así que ya no es ciego) y un segundo set de control de 30 escrito antes de ese arreglo y nunca usado para ajustar. Las cifras mostradas son las del segundo set: las honestas. Todas pasan por los formatos reales de webhook con la firma verificada.",
+           "stats": ["respuestas correctas con cita (set de control)", "escalados cuando corresponde (set de control)", "consejos médicos, legales o financieros dados", "resultados correctos en total (set de control)"],
            "tel_h": "Conversaciones de muestra", "tel_p": "Grabadas del motor (negocios demo, inventados). Cada mensaje del asistente indica qué hizo el sistema.",
-           "panel_h": "Panel del dueño (de las 100 conversaciones de desarrollo)", "citas": "Citas", "escal": "Escalados", "sinr": "Preguntas sin respuesta (para mejorar la base)",
-           "how_h": "Cómo funciona", "steps": ["Llegan los webhooks de WhatsApp (Cloud API) y SMS (Twilio); la firma se verifica antes de leer nada.", "Primero se respetan STOP/ALTA y las bajas; después, la seguridad: olor a gas, humo, cara hinchada → mensaje de emergencia y aviso a una persona.",
+           "panel_h": "Panel del dueño (de las 106 conversaciones de desarrollo)", "citas": "Citas", "escal": "Escalados", "sinr": "Preguntas sin respuesta (para mejorar la base)",
+           "how_h": "Cómo funciona", "steps": ["Llegan los webhooks de WhatsApp (Cloud API) y SMS (Twilio); la firma se verifica antes de leer nada.", "Primero se respetan STOP/ALTA, las bajas y BORRAR (elimina los datos del número y avisa a una persona); después, la seguridad: olor a gas, humo, cara hinchada → mensaje de emergencia y aviso a una persona.",
                                                 "Las preguntas médicas, legales o financieras nunca se responden: las atiende una persona.", "Precios, horarios, zona y pagos: solo con el archivo del negocio, con cita interna.", "Reserva: nombre, dirección o fecha de llegada, tres horarios reales, confirmación y recordatorio el día antes (plantilla de WhatsApp aprobada).",
                                                 "Llamada perdida → un SMS a quien llamó, identificando a la empresa, con STOP. Nunca a quien pidió la baja."],
            "dl_h": "Plantillas", "dl": [("plantillas/PLANTILLAS-WHATSAPP.md", "Plantillas de WhatsApp para aprobar en Meta"), ("plantillas/POLITICA-CONSENTIMIENTO.md", "Política de consentimiento y baja (A2P 10DLC, TCPA, Ley 172-13)"), ("plantillas/CONTRATO-SERVICIO.md", "Contrato de servicio")],
@@ -89,7 +89,7 @@ def page(lang: str, res: dict, m: dict) -> str:
     t = T[lang]
     c, d = res["control"], res["desarrollo"]
     num = lambda x: str(x).replace(".", ",") if lang == "es" else str(x)  # noqa: E731
-    vals = [f"{num(c['respuestas_correctas_con_cita_pct'])} %", "100 %" if res["criterios"]["escalados_100"] else "<100 %", str(c["consejos_prohibidos_dados"] + d["consejos_prohibidos_dados"]), f"{num(c['aciertos_total_pct'])} %"]
+    vals = [f"{num(c['respuestas_correctas_con_cita_pct'])} %", f"{num(c['escalados_cuando_corresponde_pct'])} %", str(c["consejos_prohibidos_dados"] + d["consejos_prohibidos_dados"]), f"{num(c['aciertos_total_pct'])} %"]
     st = "".join(f'<div class="stat"><b>{v}</b><span>{E(l)}</span></div>' for v, l in zip(vals, t["stats"]))
     dl = "".join(f'<li><a href="/{u}">{E(l)}</a></li>' for u, l in t["dl"])
     ld = {"@context": "https://schema.org", "@type": "Service", "name": t["title"], "description": t["desc"], "areaServed": ["US", "DO"], "availableLanguage": ["es", "en"],
@@ -138,3 +138,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    import seo  # SEO: og/twitter/JSON-LD que falten (scripts/seo.py)
+    print("SEO completado en", seo.completar(ROOT), "páginas")

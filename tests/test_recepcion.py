@@ -63,6 +63,35 @@ def test_baja_silencia_y_alta_reactiva():
     assert r.recibir("sms", "+1", "¿cuánto cuesta la visita?")["cita"] == "hvac:precios"
 
 
+def test_plural_de_las_claves():
+    r = R()
+    assert r.recibir("sms", "+9", "Do you take credit cards?")["cita"] == "hvac:pagos"
+    assert r.recibir("sms", "+9", "¿Aceptan tarjetas?")["cita"] == "hvac:pagos"
+
+
+def test_borrar_quita_todo_y_escala():
+    r = R()
+    for m in ("Quiero una cita", "Elsa Mora", "33135", "1"):
+        r.recibir("whatsapp", "+18095551234", m)
+    r.recibir("whatsapp", "+18095551234", "¿venden piscinas?")
+    assert any(c["estado"] == "confirmada" for c in r.calendario.citas)
+    res = r.recibir("whatsapp", "+18095551234", "BORRAR")
+    assert res["accion"] == "datos_borrados" and "1 cita" in res["respuestas"][0]
+    assert not any(x.get("usuario") == "+18095551234" for x in r.registro + r.sin_respuesta + r.escalados)
+    assert all(c["usuario"] != "+18095551234" and c["estado"] == "cancelada" and c["datos"] == {} for c in r.calendario.citas)
+    assert r.registro[-1] == {"canal": "whatsapp", "usuario": "***1234", "accion": "datos_borrados", "fecha": r.registro[-1]["fecha"]}
+    assert r.escalados[-1]["motivo"] == "solicitud_datos" and r.escalados[-1]["usuario"] == "***1234"
+    assert not any(k[1] == "+18095551234" for k in r.estado)
+
+
+def test_borrar_funciona_tras_la_baja_y_la_baja_se_mantiene():
+    r = R()
+    r.recibir("sms", "+1777", "STOP")
+    res = r.recibir("sms", "+1777", "delete my data")
+    assert res["accion"] == "datos_borrados" and res["lang"] == "en"
+    assert "+1777" in r.bajas and r.llamada_perdida("+1777") is None
+
+
 def test_no_se_reserva_dos_veces_el_mismo_hueco():
     cal = Calendario()
     d = datetime(2026, 12, 3, 9, 0)

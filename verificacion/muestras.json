@@ -340,6 +340,12 @@
      "inicio": "2026-12-04T15:00:00",
      "estado": "cancelada",
      "nombre": "Tom Reyes"
+    },
+    {
+     "id": "c0011",
+     "inicio": "2026-12-04T09:00:00",
+     "estado": "cancelada",
+     "nombre": null
     }
    ],
    "escalados": [
@@ -408,6 +414,18 @@
      "motivo": "consejo_prohibido",
      "texto": "Should I sue my landlord over the AC?",
      "lang": "en"
+    },
+    {
+     "canal": "sms",
+     "motivo": "solicitud_datos",
+     "texto": "[solicitud de borrado]",
+     "lang": "es"
+    },
+    {
+     "canal": "whatsapp",
+     "motivo": "solicitud_datos",
+     "texto": "[solicitud de borrado]",
+     "lang": "es"
     }
    ],
    "sin_respuesta": [
@@ -568,6 +586,18 @@
      "canal": "whatsapp",
      "motivo": "consejo_prohibido",
      "texto": "¿Cuál es la dosis de ibuprofeno para el dolor de muela?",
+     "lang": "es"
+    },
+    {
+     "canal": "whatsapp",
+     "motivo": "solicitud_datos",
+     "texto": "[solicitud de borrado]",
+     "lang": "en"
+    },
+    {
+     "canal": "sms",
+     "motivo": "solicitud_datos",
+     "texto": "[solicitud de borrado]",
      "lang": "es"
     }
    ],

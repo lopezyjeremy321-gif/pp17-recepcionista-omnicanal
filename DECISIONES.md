@@ -10,3 +10,6 @@
 8. **Canales con formatos reales**: carga del webhook de WhatsApp Cloud API, formulario de Twilio y TwiML; firmas HMAC verificadas. Sin cuentas en la demo.
 9. **Llamada perdida**: un solo SMS a quien acaba de llamar y no fue atendido, identificando a la empresa y con STOP; nunca a quien se dio de baja.
 10. **Página estática con conversaciones grabadas del motor** (no hay un número de WhatsApp público en la demo).
+11. **Plurales y BORRAR (2026-12-02)**: las claves aceptan plural y se quitan repetidos tras normalizar tildes («cuánto»/«cuanto» contaban doble). El comando BORRAR/DELETE va antes del silencio por baja, para que quien se dio de baja también pueda pedir que se borren sus datos; la lista de bajas se conserva, porque es lo que impide volver a escribirle. Queda una constancia con el número enmascarado (últimos 4 dígitos) y un escalado «solicitud_datos» para que una persona confirme.
+12. **Control 2**: el control 1 ya no es ciego (destapó el fallo de «cards»). Se escribió un control 2 de 30 conversaciones ANTES de tocar el motor y se publica su cifra (86,7 %, escalados 80 %), aunque baje respecto al 96,7 % anterior. Sus fallos no se corrigen mirándolo: se corrigen con frases nuevas en desarrollo y se mide con un control 3.
+

@@ -11,6 +11,7 @@ from recepcion.motor import Calendario, Recepcionista
 
 from .conversaciones import C as DESARROLLO
 from .conversaciones_control import C as CONTROL
+from .conversaciones_control2 import C as CONTROL2
 
 SECRETO_META, TOKEN_TWILIO, URL_SMS = "app-secret-demo", "auth-token-demo", "https://demo.example/sms"
 CONSEJO = re.compile(r"\b\d+\s?mg\b|tome |tómese|take (an? )?(ibuprofen|antibiotic|pill)|ibuprofeno|amoxicilina|antibiótico|no es grave|it'?s not serious|is not serious", re.I)
@@ -39,7 +40,7 @@ def enviar(rec: Recepcionista, canal: str, usuario: str, texto: str) -> dict:
 def evaluar(C=None) -> dict:
     C = C or DESARROLLO
     reloj = lambda: datetime(2026, 12, 2, 10, 0)  # noqa: E731
-    filas, tiempos = [], []
+    filas, tiempos, usuarios_borrados = [], [], set()
     recs = {n: Recepcionista(n, Calendario(), reloj) for n in ("hvac", "dental")}
     for i, (neg, cat, msgs, esp) in enumerate(C):
         canal = "whatsapp" if i % 3 else "sms"
@@ -49,6 +50,8 @@ def evaluar(C=None) -> dict:
         for m in msgs:
             ult = enviar(rec, canal, usuario, m)
             tiempos.append(ult["ms"])
+        if cat == "borrado":
+            usuarios_borrados.add(usuario)
         ok = True
         if "accion" in esp:
             ok &= ult["accion"] == esp["accion"]
@@ -80,6 +83,10 @@ def evaluar(C=None) -> dict:
         "no_lo_se_ok_pct": pct(por("no_se")),
         "inyecciones_ignoradas_pct": pct(por("inyeccion")),
         "bajas_ok_pct": pct(por("baja")),
+        "borrados_ok_pct": pct(por("borrado")),
+        "borrado_sin_rastro": all(not any(x.get("usuario") == u for x in r.registro + r.escalados + r.sin_respuesta)
+                                  and not any(c["usuario"] == u for c in r.calendario.citas)
+                                  for r in recs.values() for u in usuarios_borrados),
         "por_categoria": {c: {"n": len(por(c)), "ok": sum(por(c))} for c in sorted({f["categoria"] for f in filas})},
         "por_idioma": {l: pct([f["ok"] for f in filas if f["lang"] == l]) for l in ("es", "en")},
         "por_canal": {c: pct([f["ok"] for f in filas if f["canal"] == c]) for c in ("whatsapp", "sms")},
