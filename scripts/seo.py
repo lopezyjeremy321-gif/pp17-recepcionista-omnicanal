@@ -11,6 +11,9 @@ from pathlib import Path
 
 ORG = {"@type": "ProfessionalService", "name": "Jeiperd Solutions", "url": "https://jeiperd-servicios.vercel.app/", "founder": {"@type": "Person", "name": "Jeremy López"}}
 MARCA = "seo-jsonld"
+GOOGLE_VERIF = "google2cf860c57e9ffff8.html"
+INDEXNOW_KEY = "82a7a7e989141bcb33c8e323d47e9f6c"  # gitleaks:allow (clave pública de IndexNow: se sirve en el sitio a propósito)
+ANALYTICS = "/_vercel/insights/script.js"
 
 
 def _meta(doc, clave):
@@ -46,6 +49,8 @@ def completar(proyecto: Path) -> int:
     proyecto = Path(proyecto)
     site = proyecto / "site"
     host = _host(site)
+    # verificación de Google Search Console (archivo de la cuenta de Jeremy; no lo borres o se pierde la verificación)
+    (site / GOOGLE_VERIF).write_text(f"google-site-verification: {GOOGLE_VERIF}", encoding="utf-8")
     seo_dir = proyecto / "seo"
     if (seo_dir / "og.png").exists() and not (site / "og.png").exists():
         import shutil
@@ -61,6 +66,7 @@ def completar(proyecto: Path) -> int:
     if (site / "sitemap.xml").exists():
         sitemap = {re.sub(r"^https://[^/]+", "", u) or "/" for u in re.findall(r"<loc>([^<]+)</loc>", (site / "sitemap.xml").read_text(encoding="utf-8"))}
     cambiadas = 0
+    paginas = []
     for f in site.rglob("*.html"):
         doc = f.read_text(encoding="utf-8")
         if "</head>" not in doc or re.search(r'<meta\s+name="robots"\s+content="[^"]*noindex', doc, re.I):
@@ -138,11 +144,36 @@ def completar(proyecto: Path) -> int:
                                                                      "unitCode": "MON"}} if l["tipo"] == "mensual" else {})} for l in links]})
             ld = json.dumps({"@context": "https://schema.org", "@graph": grafo}, ensure_ascii=False).replace("</", "<\\/")
             bloque += f'<script type="application/ld+json" id="{MARCA}">{ld}</script>\n'
+        # Vercel Web Analytics: sin cookies ni datos personales (no en sitios que prometen «sin analítica hasta decidir»)
+        if ANALYTICS not in doc and not (seo_dir / "sin-analytics").exists():
+            bloque += f'<script defer src="{ANALYTICS}"></script>\n'
         if bloque:
             doc = doc.replace("</head>", bloque + "</head>", 1)
         if doc != original:
             f.write_text(doc, encoding="utf-8")
             cambiadas += 1
+        if ruta in sitemap or ruta == "/":
+            paginas.append((ruta, url, titulo, desc, lang))
+    # IndexNow (Bing, Yandex, etc.; ChatGPT y Copilot buscan sobre el índice de Bing)
+    (site / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
+    # llms.txt: resumen para asistentes de IA (si el sitio no trae uno propio)
+    llms = site / "llms.txt"
+    propio = llms.exists() and "generado por scripts/seo.py" not in llms.read_text(encoding="utf-8")
+    if host and paginas and not propio:
+        paginas.sort(key=lambda x: (x[0] != "/", x[0]))
+        portada = next((p for p in paginas if p[0] == "/"), paginas[0])
+        nombre = re.split(r"\s+[·|–—:]\s+", portada[2])[0] or host
+        vistos, lineas = set(), []
+        for ruta_p, u, t, d, l in paginas:
+            if u in vistos:
+                continue
+            vistos.add(u)
+            lineas.append(f"- [{t}]({u}): {d}")
+        txt = (f"# {nombre}\n\n> {portada[3]}\n\n## Pages\n" + "\n".join(lineas) +
+               f"\n\n## About\n- Built and operated by Jeiperd Solutions (Jeremy López, Dominican Republic). "
+               f"All services and case studies: {ORG['url']}all-services/\n- Contact: jeremy@jeiperdservices.com\n"
+               f"\n<!-- generado por scripts/seo.py -->\n")
+        (site / "llms.txt").write_text(txt, encoding="utf-8")
     return cambiadas
 
 

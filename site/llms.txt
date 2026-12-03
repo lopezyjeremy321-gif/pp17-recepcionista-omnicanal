@@ -1,0 +1,13 @@
+# Spanish-first WhatsApp + SMS receptionist with booking and human escalation
+
+> A WhatsApp and SMS receptionist that answers in Spanish or English only from the business's own information, books appointments, texts back missed calls, escalates emergencies to a person and never gives medical or legal advice.
+
+## Pages
+- [Spanish-first WhatsApp + SMS receptionist with booking and human escalation · PP17](https://pp17-recepcionista-omnicanal.vercel.app/): A WhatsApp and SMS receptionist that answers in Spanish or English only from the business's own information, books appointments, texts back missed calls, escalates emergencies to a person and never gives medical or legal advice.
+- [Recepcionista español-primero por WhatsApp y SMS con reservas y escalado humano · PP17](https://pp17-recepcionista-omnicanal.vercel.app/es/): Un recepcionista por WhatsApp y SMS que responde en español o inglés solo con la información del negocio, agenda citas, contesta las llamadas perdidas por SMS, escala las urgencias a una persona y nunca da consejo médico ni legal.
+
+## About
+- Built and operated by Jeiperd Solutions (Jeremy López, Dominican Republic). All services and case studies: https://jeiperd-servicios.vercel.app/all-services/
+- Contact: jeremy@jeiperdservices.com
+
+<!-- generado por scripts/seo.py -->
