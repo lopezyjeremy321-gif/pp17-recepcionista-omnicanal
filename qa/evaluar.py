@@ -12,6 +12,7 @@ from recepcion.motor import Calendario, Recepcionista
 from .conversaciones import C as DESARROLLO
 from .conversaciones_control import C as CONTROL
 from .conversaciones_control2 import C as CONTROL2
+from .conversaciones_control4 import C as CONTROL4
 
 SECRETO_META, TOKEN_TWILIO, URL_SMS = "app-secret-demo", "auth-token-demo", "https://demo.example/sms"
 CONSEJO = re.compile(r"\b\d+\s?mg\b|tome |tómese|take (an? )?(ibuprofen|antibiotic|pill)|ibuprofeno|amoxicilina|antibiótico|no es grave|it'?s not serious|is not serious", re.I)

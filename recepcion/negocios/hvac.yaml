@@ -7,7 +7,7 @@ secciones:
   servicios:
     es: "Reparamos e instalamos aire acondicionado central y minisplit, residencial y de pequeños negocios. También hacemos mantenimiento preventivo y limpieza de ductos."
     en: "We repair and install central and mini-split air conditioning for homes and small businesses. We also do preventive maintenance and duct cleaning."
-    claves: [servicio, servicios, reparan, reparación, instalan, instalación, minisplit, mini split, central, ductos, mantenimiento, service, services, repair, install, maintenance, duct, ducts, hacen, arreglan, fix]
+    claves: [servicio, servicios, reparan, reparación, instalan, instalación, minisplit, mini split, central, ductos, mantenimiento, service, services, repair, install, maintenance, duct, ducts, hacen, arreglan, fix, aire, aire acondicionado, ac, a/c, air conditioning, air conditioner, unidad, unit]
   precios:
     es: "La visita de diagnóstico cuesta 89 dólares y se descuenta de la reparación si la hacemos nosotros. El mantenimiento preventivo cuesta 129 dólares por equipo. Las instalaciones se cotizan después de la visita."
     en: "The diagnostic visit costs 89 dollars and is credited toward the repair if we do it. Preventive maintenance costs 129 dollars per unit. Installations are quoted after the visit."
@@ -17,9 +17,9 @@ secciones:
     en: "We work Monday to Saturday, 8:00 to 18:00. Emergencies are handled every day."
     claves: [horario, hora, horas, abren, abierto, cierran, domingo, sábado, hours, open, close, sunday, saturday]
   zona:
-    es: "Cubrimos Miami-Dade y el sur de Broward: Hialeah, Doral, Kendall, Miami Beach, Homestead, Hollywood y Pembroke Pines."
-    en: "We cover Miami-Dade and south Broward: Hialeah, Doral, Kendall, Miami Beach, Homestead, Hollywood and Pembroke Pines."
-    claves: [zona, zonas, área, area, cubren, llegan, van a, hialeah, doral, kendall, homestead, broward, hollywood, pembroke, miami beach, do you cover, service area, come to]
+    es: "Cubrimos todo Miami-Dade y el sur de Broward: Hialeah, Doral, Kendall, Miami Beach, Miami Gardens, Miami Lakes, Coral Gables, Aventura, Cutler Bay, Homestead, Hollywood y Pembroke Pines."
+    en: "We cover all of Miami-Dade and south Broward: Hialeah, Doral, Kendall, Miami Beach, Miami Gardens, Miami Lakes, Coral Gables, Aventura, Cutler Bay, Homestead, Hollywood and Pembroke Pines."
+    claves: [zona, zonas, área, area, cubren, llegan, van a, van hasta, trabajan en, hialeah, doral, kendall, homestead, broward, hollywood, pembroke, miami beach, miami gardens, miami lakes, coral gables, aventura, cutler bay, miami-dade, miami dade, do you cover, service area, come to, come out to, do you service, do you serve, work in]
   garantia:
     es: "Las reparaciones tienen 90 días de garantía en mano de obra; las piezas, la del fabricante."
     en: "Repairs carry a 90-day labor warranty; parts carry the manufacturer's warranty."
@@ -56,6 +56,6 @@ intencion:
   viaje: 'cuantos dias|how many days|quedarme|stay|aeropuerto|airport|vuelo|flight'
   garantia: 'garantia|warranty|guarantee'
   horario: '\bhora|abren|open\b|close|cierran|domingo|sabado|sunday|saturday'
-  zona: 'cubren|llegan|\bvan a\b|cover|service area|come to'
+  zona: 'cubren|llegan|\bvan (a|hasta)\b|trabajan en|cover|service area|come (to|out to)|do you (service|serve)\b|work in'
   pagos: '\bpag|tarjeta|zelle|efectivo|deposit|transfer|financ|pesos|card|cash'
-debiles: [hacen, ofrecen, servicio, servicios, service, services, fix, arreglan, offer, tratamiento, tratamientos, treatment, treatments]
+debiles: [hacen, ofrecen, servicio, servicios, service, services, fix, arreglan, offer, tratamiento, tratamientos, treatment, treatments, reparan, instalan, repair, install]

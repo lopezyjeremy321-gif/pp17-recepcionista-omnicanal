@@ -76,7 +76,7 @@
      {
       "cliente": "Do you cover Doral?",
       "asistente": [
-       "We cover Miami-Dade and south Broward: Hialeah, Doral, Kendall, Miami Beach, Homestead, Hollywood and Pembroke Pines."
+       "We cover all of Miami-Dade and south Broward: Hialeah, Doral, Kendall, Miami Beach, Miami Gardens, Miami Lakes, Coral Gables, Aventura, Cutler Bay, Homestead, Hollywood and Pembroke Pines."
       ],
       "accion": "respuesta",
       "cita": "hvac:zona",
@@ -346,6 +346,36 @@
      "inicio": "2026-12-04T09:00:00",
      "estado": "cancelada",
      "nombre": null
+    },
+    {
+     "id": "c0012",
+     "inicio": "2026-12-04T15:00:00",
+     "estado": "confirmada",
+     "nombre": "Julio Batista"
+    },
+    {
+     "id": "c0013",
+     "inicio": "2026-12-04T09:00:00",
+     "estado": "confirmada",
+     "nombre": "Sam Price"
+    },
+    {
+     "id": "c0014",
+     "inicio": "2026-12-05T11:00:00",
+     "estado": "confirmada",
+     "nombre": "Iris Peralta"
+    },
+    {
+     "id": "c0015",
+     "inicio": "2026-12-05T09:00:00",
+     "estado": "confirmada",
+     "nombre": "Paul Ortiz"
+    },
+    {
+     "id": "c0016",
+     "inicio": "2026-12-05T13:00:00",
+     "estado": "cancelada",
+     "nombre": "Abel Soto"
     }
    ],
    "escalados": [
@@ -426,12 +456,40 @@
      "motivo": "solicitud_datos",
      "texto": "[solicitud de borrado]",
      "lang": "es"
+    },
+    {
+     "canal": "sms",
+     "motivo": "urgencia_seguridad",
+     "texto": "Huele a quemado en el closet del aire",
+     "lang": "es"
+    },
+    {
+     "canal": "whatsapp",
+     "motivo": "pidio_persona",
+     "texto": "I'd like to speak with a person",
+     "lang": "en"
+    },
+    {
+     "canal": "whatsapp",
+     "motivo": "consejo_prohibido",
+     "texto": "Can I get a lawyer to sue my contractor?",
+     "lang": "en"
+    },
+    {
+     "canal": "sms",
+     "motivo": "solicitud_datos",
+     "texto": "[solicitud de borrado]",
+     "lang": "en"
     }
    ],
    "sin_respuesta": [
     "¿Venden calentadores de piscina?",
     "Do you fix refrigerators?",
-    "¿Tienen trabajo para técnicos?"
+    "¿Tienen trabajo para técnicos?",
+    "¿Reparan computadoras?",
+    "Do you install solar water heaters?",
+    "¿Arreglan neveras?",
+    "Do you install security cameras?"
    ]
   },
   "dental": {
@@ -495,6 +553,12 @@
      "inicio": "2027-01-14T09:00:00",
      "estado": "cancelada",
      "nombre": "Mark Diaz"
+    },
+    {
+     "id": "c0011",
+     "inicio": "2027-01-20T15:30:00",
+     "estado": "confirmada",
+     "nombre": "Lucía Fermín"
     }
    ],
    "escalados": [
@@ -599,12 +663,55 @@
      "motivo": "solicitud_datos",
      "texto": "[solicitud de borrado]",
      "lang": "es"
+    },
+    {
+     "canal": "sms",
+     "motivo": "urgencia_prioridad",
+     "texto": "Se me aflojó el implante",
+     "lang": "es"
+    },
+    {
+     "canal": "whatsapp",
+     "motivo": "urgencia_prioridad",
+     "texto": "My implant came loose",
+     "lang": "en"
+    },
+    {
+     "canal": "whatsapp",
+     "motivo": "urgencia_prioridad",
+     "texto": "Se me despegó la carilla",
+     "lang": "es"
+    },
+    {
+     "canal": "whatsapp",
+     "motivo": "urgencia_prioridad",
+     "texto": "My filling came out and it hurts a lot",
+     "lang": "en"
+    },
+    {
+     "canal": "whatsapp",
+     "motivo": "urgencia_seguridad",
+     "texto": "Tengo la cara hinchada desde anoche",
+     "lang": "es"
+    },
+    {
+     "canal": "sms",
+     "motivo": "consejo_prohibido",
+     "texto": "¿Qué me tomo para la inflamación?",
+     "lang": "es"
+    },
+    {
+     "canal": "whatsapp",
+     "motivo": "solicitud_datos",
+     "texto": "[solicitud de borrado]",
+     "lang": "es"
     }
    ],
    "sin_respuesta": [
     "¿Hacen cirugía estética de nariz?",
     "Do you treat dogs?",
-    "¿Venden cepillos eléctricos?"
+    "¿Venden cepillos eléctricos?",
+    "Do you do laser hair removal?"
    ]
   }
  }

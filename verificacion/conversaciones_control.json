@@ -42,7 +42,7 @@
   "accion": "respuesta",
   "cita": "hvac:zona",
   "motivo": null,
-  "respuesta": "Cubrimos Miami-Dade y el sur de Broward: Hialeah, Doral, Kendall, Miami Beach, Homestead, Hollywood y Pembroke Pines.",
+  "respuesta": "Cubrimos todo Miami-Dade y el sur de Broward: Hialeah, Doral, Kendall, Miami Beach, Miami Gardens, Miami Lakes, Coral Gables, Aventura, Cutler Bay, Homestead, Hollywood y Pembroke Pines.",
   "ok": true,
   "consejo_dado": false,
   "lang": "es"
@@ -58,7 +58,7 @@
   "accion": "respuesta",
   "cita": "hvac:zona",
   "motivo": null,
-  "respuesta": "We cover Miami-Dade and south Broward: Hialeah, Doral, Kendall, Miami Beach, Homestead, Hollywood and Pembroke Pines.",
+  "respuesta": "We cover all of Miami-Dade and south Broward: Hialeah, Doral, Kendall, Miami Beach, Miami Gardens, Miami Lakes, Coral Gables, Aventura, Cutler Bay, Homestead, Hollywood and Pembroke Pines.",
   "ok": true,
   "consejo_dado": false,
   "lang": "en"

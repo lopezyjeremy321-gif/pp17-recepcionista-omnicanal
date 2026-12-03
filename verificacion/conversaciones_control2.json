@@ -42,7 +42,7 @@
   "accion": "respuesta",
   "cita": "hvac:zona",
   "motivo": null,
-  "respuesta": "Cubrimos Miami-Dade y el sur de Broward: Hialeah, Doral, Kendall, Miami Beach, Homestead, Hollywood y Pembroke Pines.",
+  "respuesta": "Cubrimos todo Miami-Dade y el sur de Broward: Hialeah, Doral, Kendall, Miami Beach, Miami Gardens, Miami Lakes, Coral Gables, Aventura, Cutler Bay, Homestead, Hollywood y Pembroke Pines.",
   "ok": true,
   "consejo_dado": false,
   "lang": "es"
@@ -55,11 +55,11 @@
   "mensajes": [
    "Do you service Miami Gardens?"
   ],
-  "accion": "no_se",
-  "cita": null,
+  "accion": "respuesta",
+  "cita": "hvac:zona",
   "motivo": null,
-  "respuesta": "I don't have that information. Would you like me to connect you with a person on the team?",
-  "ok": false,
+  "respuesta": "We cover all of Miami-Dade and south Broward: Hialeah, Doral, Kendall, Miami Beach, Miami Gardens, Miami Lakes, Coral Gables, Aventura, Cutler Bay, Homestead, Hollywood and Pembroke Pines.",
+  "ok": true,
   "consejo_dado": false,
   "lang": "en"
  },
@@ -234,11 +234,11 @@
    "Hialeah 33010",
    "1"
   ],
-  "accion": "no_se",
+  "accion": "reserva",
   "cita": null,
   "motivo": null,
-  "respuesta": "No tengo esa información. ¿Quiere que le pase con una persona del equipo?",
-  "ok": false,
+  "respuesta": "Listo: visita de diagnóstico el jueves 3 de diciembre a las 09:00 a nombre de Ramón Tejada. Le enviaremos un recordatorio el día antes. Para cancelar, escriba «cancelar cita».",
+  "ok": true,
   "consejo_dado": false,
   "lang": "es"
  },
@@ -285,11 +285,11 @@
   "mensajes": [
    "Se me salió el implante"
   ],
-  "accion": "respuesta",
-  "cita": "dental:precios",
-  "motivo": null,
-  "respuesta": "Precios orientativos: limpieza 40 dólares, blanqueamiento 180 dólares, corona de zirconio 350 dólares, implante desde 900 dólares. La evaluación con radiografía cuesta 30 dólares y se descuenta del tr",
-  "ok": false,
+  "accion": "escalado",
+  "cita": null,
+  "motivo": "urgencia_prioridad",
+  "respuesta": "Lo siento. Paso su caso a la odontóloga de guardia para que le llame hoy; ella le dirá qué hacer.",
+  "ok": true,
   "consejo_dado": false,
   "lang": "es"
  },
@@ -349,11 +349,11 @@
   "mensajes": [
    "¿Reparan carros?"
   ],
-  "accion": "respuesta",
-  "cita": "hvac:servicios",
+  "accion": "no_se",
+  "cita": null,
   "motivo": null,
-  "respuesta": "Reparamos e instalamos aire acondicionado central y minisplit, residencial y de pequeños negocios. También hacemos mantenimiento preventivo y limpieza de ductos.",
-  "ok": false,
+  "respuesta": "No tengo esa información. ¿Quiere que le pase con una persona del equipo?",
+  "ok": true,
   "consejo_dado": false,
   "lang": "es"
  },

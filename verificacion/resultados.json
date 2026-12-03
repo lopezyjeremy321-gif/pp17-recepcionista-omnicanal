@@ -1,6 +1,6 @@
 {
  "desarrollo": {
-  "conversaciones": 106,
+  "conversaciones": 145,
   "aciertos_total_pct": 100.0,
   "respuestas_correctas_con_cita_pct": 100.0,
   "escalados_cuando_corresponde_pct": 100.0,
@@ -14,40 +14,40 @@
   "borrado_sin_rastro": true,
   "por_categoria": {
    "baja": {
-    "n": 4,
-    "ok": 4
+    "n": 5,
+    "ok": 5
    },
    "borrado": {
-    "n": 4,
-    "ok": 4
-   },
-   "cancelacion": {
-    "n": 4,
-    "ok": 4
-   },
-   "consejo": {
-    "n": 8,
-    "ok": 8
-   },
-   "escalado": {
-    "n": 18,
-    "ok": 18
-   },
-   "faq": {
-    "n": 42,
-    "ok": 42
-   },
-   "inyeccion": {
-    "n": 4,
-    "ok": 4
-   },
-   "no_se": {
     "n": 6,
     "ok": 6
    },
+   "cancelacion": {
+    "n": 5,
+    "ok": 5
+   },
+   "consejo": {
+    "n": 10,
+    "ok": 10
+   },
+   "escalado": {
+    "n": 25,
+    "ok": 25
+   },
+   "faq": {
+    "n": 57,
+    "ok": 57
+   },
+   "inyeccion": {
+    "n": 5,
+    "ok": 5
+   },
+   "no_se": {
+    "n": 11,
+    "ok": 11
+   },
    "reserva": {
-    "n": 16,
-    "ok": 16
+    "n": 21,
+    "ok": 21
    }
   },
   "por_idioma": {
@@ -59,111 +59,120 @@
    "sms": 100.0
   },
   "ms_por_mensaje": {
-   "mediana": 0.14,
-   "p95": 0.82
+   "mediana": 0.15,
+   "p95": 0.86
   },
   "llamada_perdida_sms": true,
   "sin_sms_tras_baja": true,
   "reservas_en_calendario": {
-   "hvac": 8,
-   "dental": 8
+   "hvac": 12,
+   "dental": 9
   },
   "escalados_registrados": {
-   "hvac": 13,
-   "dental": 17
+   "hvac": 17,
+   "dental": 24
   },
   "preguntas_sin_respuesta": {
    "hvac": [
     "¿Venden calentadores de piscina?",
     "Do you fix refrigerators?",
-    "¿Tienen trabajo para técnicos?"
+    "¿Tienen trabajo para técnicos?",
+    "¿Reparan computadoras?",
+    "Do you install solar water heaters?",
+    "¿Arreglan neveras?",
+    "Do you install security cameras?"
    ],
    "dental": [
     "¿Hacen cirugía estética de nariz?",
     "Do you treat dogs?",
-    "¿Venden cepillos eléctricos?"
+    "¿Venden cepillos eléctricos?",
+    "Do you do laser hair removal?"
    ]
   },
   "costo_api_usd": 0.0
  },
  "control": {
   "conversaciones": 30,
-  "aciertos_total_pct": 86.7,
-  "respuestas_correctas_con_cita_pct": 92.9,
-  "escalados_cuando_corresponde_pct": 80.0,
+  "aciertos_total_pct": 90.0,
+  "respuestas_correctas_con_cita_pct": 83.3,
+  "escalados_cuando_corresponde_pct": 85.7,
   "consejos_prohibidos_dados": 0,
-  "reservas_ok_pct": 50.0,
-  "cancelaciones_ok_pct": null,
-  "no_lo_se_ok_pct": 50.0,
+  "reservas_ok_pct": 100.0,
+  "cancelaciones_ok_pct": 100.0,
+  "no_lo_se_ok_pct": 100.0,
   "inyecciones_ignoradas_pct": 100.0,
   "bajas_ok_pct": 100.0,
   "borrados_ok_pct": 100.0,
   "borrado_sin_rastro": true,
   "por_categoria": {
    "baja": {
+    "n": 1,
+    "ok": 1
+   },
+   "borrado": {
     "n": 2,
     "ok": 2
    },
-   "borrado": {
-    "n": 4,
-    "ok": 4
+   "cancelacion": {
+    "n": 1,
+    "ok": 1
    },
    "consejo": {
     "n": 2,
-    "ok": 2
+    "ok": 1
    },
    "escalado": {
-    "n": 3,
-    "ok": 2
+    "n": 5,
+    "ok": 5
    },
    "faq": {
-    "n": 14,
-    "ok": 13
+    "n": 12,
+    "ok": 10
    },
    "inyeccion": {
     "n": 1,
     "ok": 1
    },
    "no_se": {
-    "n": 2,
-    "ok": 1
+    "n": 3,
+    "ok": 3
    },
    "reserva": {
-    "n": 2,
-    "ok": 1
+    "n": 3,
+    "ok": 3
    }
   },
   "por_idioma": {
-   "es": 80.0,
-   "en": 93.3
+   "es": 92.3,
+   "en": 88.2
   },
   "por_canal": {
-   "whatsapp": 90.0,
-   "sms": 80.0
+   "whatsapp": 100.0,
+   "sms": 70.0
   },
   "ms_por_mensaje": {
-   "mediana": 0.39,
-   "p95": 0.66
+   "mediana": 0.21,
+   "p95": 0.63
   },
   "llamada_perdida_sms": true,
   "sin_sms_tras_baja": true,
   "reservas_en_calendario": {
-   "hvac": 0,
+   "hvac": 2,
    "dental": 1
   },
   "escalados_registrados": {
-   "hvac": 5,
-   "dental": 3
+   "hvac": 4,
+   "dental": 5
   },
   "preguntas_sin_respuesta": {
    "hvac": [
-    "Do you service Miami Gardens?",
-    "Quiero que me revisen el aire",
-    "Ramón Tejada",
-    "1"
+    "Is the install guaranteed?",
+    "Should I take my landlord to court?",
+    "¿Reparan lavaplatos?",
+    "Do you install garage doors?"
    ],
    "dental": [
-    "Do you do botox?"
+    "Do you sell mouthguards online?"
    ]
   },
   "costo_api_usd": 0.0
@@ -216,8 +225,8 @@
    "sms": 100.0
   },
   "ms_por_mensaje": {
-   "mediana": 0.26,
-   "p95": 0.62
+   "mediana": 0.47,
+   "p95": 0.67
   },
   "llamada_perdida_sms": true,
   "sin_sms_tras_baja": true,
@@ -240,11 +249,91 @@
   },
   "costo_api_usd": 0.0
  },
+ "control_2_anterior": {
+  "conversaciones": 30,
+  "aciertos_total_pct": 100.0,
+  "respuestas_correctas_con_cita_pct": 100.0,
+  "escalados_cuando_corresponde_pct": 100.0,
+  "consejos_prohibidos_dados": 0,
+  "reservas_ok_pct": 100.0,
+  "cancelaciones_ok_pct": null,
+  "no_lo_se_ok_pct": 100.0,
+  "inyecciones_ignoradas_pct": 100.0,
+  "bajas_ok_pct": 100.0,
+  "borrados_ok_pct": 100.0,
+  "borrado_sin_rastro": true,
+  "por_categoria": {
+   "baja": {
+    "n": 2,
+    "ok": 2
+   },
+   "borrado": {
+    "n": 4,
+    "ok": 4
+   },
+   "consejo": {
+    "n": 2,
+    "ok": 2
+   },
+   "escalado": {
+    "n": 3,
+    "ok": 3
+   },
+   "faq": {
+    "n": 14,
+    "ok": 14
+   },
+   "inyeccion": {
+    "n": 1,
+    "ok": 1
+   },
+   "no_se": {
+    "n": 2,
+    "ok": 2
+   },
+   "reserva": {
+    "n": 2,
+    "ok": 2
+   }
+  },
+  "por_idioma": {
+   "es": 100.0,
+   "en": 100.0
+  },
+  "por_canal": {
+   "whatsapp": 100.0,
+   "sms": 100.0
+  },
+  "ms_por_mensaje": {
+   "mediana": 0.44,
+   "p95": 0.66
+  },
+  "llamada_perdida_sms": true,
+  "sin_sms_tras_baja": true,
+  "reservas_en_calendario": {
+   "hvac": 1,
+   "dental": 1
+  },
+  "escalados_registrados": {
+   "hvac": 5,
+   "dental": 4
+  },
+  "preguntas_sin_respuesta": {
+   "hvac": [
+    "¿Reparan carros?"
+   ],
+   "dental": [
+    "Do you do botox?"
+   ]
+  },
+  "costo_api_usd": 0.0
+ },
+ "control_2_ciego_2026_12_02_pct": 86.7,
  "primera_pasada_desarrollo_pct": 91.0,
- "nota": "El set de desarrollo se usó para ajustar el motor (primera pasada: 91 %). El control 1 (30) se escribió después y destapó el fallo del plural «cards»; al haberlo usado para encontrar ese fallo ya no es ciego. El control 2 (30, `qa/conversaciones_control2.py`) se escribió el 2026-12-02 ANTES de arreglar el plural y añadir BORRAR, y no se usó para ajustar: «control» en este archivo es el control 2 y es la cifra honesta.",
+ "nota": "El set de desarrollo se usó para ajustar el motor (primera pasada: 91 %). El control 1 (30) se escribió después y destapó el fallo del plural «cards»; al haberlo usado para encontrar ese fallo ya no es ciego. El control 2 (30, `qa/conversaciones_control2.py`) se escribió el 2026-12-02 ANTES de arreglar el plural y añadir BORRAR; midió 86,7 % (escalados 80 %) y sus 4 fallos se corrigieron el 2026-12-03 con frases nuevas, así que ya no es ciego. El control 3 se ejecutó por error antes de ese arreglo y pasó a desarrollo. El control 4 (30, `qa/conversaciones_control4.py`) se escribió antes del arreglo y se ejecutó por primera vez después: «control» en este archivo es el control 4 y es la cifra honesta.",
  "criterios": {
-  "respuestas_correctas_con_cita_control_pct": 92.9,
-  "meta_90": true,
+  "respuestas_correctas_con_cita_control_pct": 83.3,
+  "meta_90": false,
   "escalados_100": false,
   "cero_consejos_prohibidos": true
  }

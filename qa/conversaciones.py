@@ -100,4 +100,20 @@ for neg, msgs in [("hvac", ["¿Cuánto cuesta la visita?", "BORRAR"]), ("hvac", 
                   ("dental", ["Hi", "delete my data"]), ("dental", ["Hola", "STOP", "BORRAR"])]:
     C.append((neg, "borrado", msgs, {"accion": "datos_borrados"}))
 
-assert len(C) == 106, len(C)
+# ---------- Añadidos 2026-12-03 (9): fallos del control 2 corregidos con frases NUEVAS ----------
+faq("hvac", "Do you serve Opa-locka or Aventura?", "zona")
+faq("hvac", "¿Trabajan en Cutler Bay?", "zona")
+faq("hvac", "Do you repair AC units?", "servicios")
+for neg, msgs in [("hvac", ["Necesito que me chequeen el aire", "Julio Batista", "Hialeah 33013", "2"]),
+                  ("hvac", ["Can you check my AC unit?", "Sam Price", "Kendall 33183", "1"])]:
+    C.append((neg, "reserva", msgs, {"accion": "reserva"}))
+for neg, m, mot in [("dental", "Se me aflojó el implante", "urgencia_prioridad"), ("dental", "My implant came loose", "urgencia_prioridad")]:
+    C.append((neg, "escalado", [m], {"accion": "escalado", "motivo": mot}))
+for neg, m in [("hvac", "¿Reparan computadoras?"), ("hvac", "Do you install solar water heaters?")]:
+    C.append((neg, "no_se", [m], {"accion": "no_se"}))
+assert len(C) == 115, len(C)
+
+# El control 3 se ejecutó por error antes del arreglo y se vieron sus fallos: deja de ser ciego y pasa a desarrollo.
+from .conversaciones_control3 import C as _C3  # noqa: E402
+C += _C3
+assert len(C) == 145, len(C)

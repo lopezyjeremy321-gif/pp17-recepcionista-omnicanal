@@ -35,7 +35,7 @@ urgencias:
     es: "Eso necesita atención médica urgente: acuda a emergencias o llame al 911 ahora. He avisado a la odontóloga de guardia para que le contacte."
     en: "That needs urgent medical care: go to an emergency room or call 911 now. I've alerted the on-call dentist to contact you."
   prioridad:
-    patron: 'dolor fuerte|mucho dolor|me duele mucho|severe pain|a lot of pain|hurts a lot|cay[oó]|fell out|parti[oó]|partido|broke|broken|cracked|\brot[oa]\b|astill'
+    patron: 'dolor fuerte|mucho dolor|me duele mucho|severe pain|a lot of pain|hurts a lot|cay[oó]|fell out|parti[oó]|partido|broke|broken|cracked|\brot[oa]\b|astill|se me (sali[oó]|despeg[oó]|aflojo|aflojó|movi[oó])|se (despeg|afloj)|came (out|off|loose)|is loose|fell off|knocked out'
     es: "Lo siento. Paso su caso a la odontóloga de guardia para que le llame hoy; ella le dirá qué hacer."
     en: "I'm sorry. I'm passing your case to the on-call dentist to call you today; she will tell you what to do."
 agenda:
