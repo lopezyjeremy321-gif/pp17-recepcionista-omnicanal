@@ -1,10 +1,10 @@
-# WhatsApp and SMS AI receptionist demo, Spanish-first
+# WhatsApp AI receptionist for contractors
 
-> Answers in Spanish or English from the business's own data, books appointments, texts back missed calls and escalates emergencies. Open demo.
+> Answers in Spanish or English from the business's own data, books appointments, texts back missed calls and escalates emergencies. See the conversations.
 
 ## Pages
-- [WhatsApp and SMS AI receptionist demo, Spanish-first](https://pp17-recepcionista-omnicanal.vercel.app/): Answers in Spanish or English from the business's own data, books appointments, texts back missed calls and escalates emergencies. Open demo.
-- [Recepcionista con IA para WhatsApp y SMS en español (demo)](https://pp17-recepcionista-omnicanal.vercel.app/es/): Responde en español o inglés con los datos del negocio, agenda citas, contesta llamadas perdidas por SMS y escala urgencias a una persona. Demo abierta.
+- [WhatsApp AI receptionist for contractors | Jeiperd](https://pp17-recepcionista-omnicanal.vercel.app/): Answers in Spanish or English from the business's own data, books appointments, texts back missed calls and escalates emergencies. See the conversations.
+- [Recepcionista con IA por WhatsApp y SMS | Jeiperd](https://pp17-recepcionista-omnicanal.vercel.app/es/): Responde en español o inglés con los datos del negocio, agenda citas, contesta llamadas perdidas por SMS y escala urgencias. Mira las conversaciones.
 
 ## About
 - Built and operated by Jeiperd Solutions (Jeremy López, Dominican Republic). All services and case studies: https://jeiperd-servicios.vercel.app/all-services/

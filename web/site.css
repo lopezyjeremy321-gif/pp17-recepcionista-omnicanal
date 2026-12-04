@@ -2,7 +2,7 @@
 @font-face{font-family:"Source Sans 3";src:url(/fonts/SourceSans3-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Source Sans 3";src:url(/fonts/SourceSans3-700.woff2) format("woff2");font-weight:700;font-display:swap}
 /* Capa 1 · valores (paleta "Caribe": mar, coral, arena, verde mensaje) */
-:root{--mar-950:#071c2c;--mar-800:#0d3554;--mar-600:#145a8a;--mar-300:#8ec5ee;--coral-600:#c2410c;--coral-300:#fdba8c;--arena-50:#fbf8f2;--arena-100:#f3ede2;--arena-200:#e2d9c8;
+:root{--mar-950:#071c2c;--mar-800:#0d3554;--mar-600:#145a8a;--mar-300:#8ec5ee;--coral-600:#c2410c;--coral-300:#fdba8c;--arena-50:#f4f5f7;--arena-100:#e8eaee;--arena-200:#d5d9df;
 --verde-100:#dcf8c6;--verde-700:#166534;--gris-700:#3f4652;--tinta:#111827;--azul-700:#1d4ed8;--azul-300:#a8bfff;
 /* Capa 2 · semántica */
 --bg:var(--arena-50);--surface:#fff;--surface-2:var(--arena-100);--line:var(--arena-200);--text:var(--tinta);--muted:var(--gris-700);--accent:var(--coral-600);
@@ -23,8 +23,8 @@ a{color:var(--link)}h1,h2,h3{font-family:Archivo,"Source Sans 3",sans-serif;line
 .tag{display:inline-flex;gap:10px;align-items:center;font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:.82rem}
 .burb{width:26px;height:20px;border-radius:10px 10px 10px 2px;background:var(--hero-accent)}
 .hero{max-width:var(--wrap);margin:0 auto;padding:26px 16px 64px}.hero h1{font-size:clamp(2rem,5vw,3.3rem);max-width:22ch}.hero p{color:var(--hero-muted);max-width:62ch}
-.chip{display:inline-block;border:1px solid var(--hero-accent);color:var(--hero-accent);border-radius:99px;padding:2px 12px;font-size:.85rem;margin-bottom:14px}
-.cta{display:inline-block;background:var(--btn-bg);color:var(--btn-text);font-weight:700;text-decoration:none;padding:12px 18px;border-radius:8px}
+.chip{color:var(--hero-accent);font-size:.9rem}
+.cta{display:inline-block;background:var(--btn-bg);color:var(--btn-text);font-weight:700;text-decoration:none;padding:12px 18px;border-radius:8px}.cta.sec{background:transparent;color:var(--link);border:2px solid currentColor}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:20px 0}.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
 .stat b{display:block;font:700 2rem/1.1 Archivo,sans-serif}.stat span{color:var(--muted);font-size:.95rem}
 .telefonos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}

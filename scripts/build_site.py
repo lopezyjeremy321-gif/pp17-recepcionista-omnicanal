@@ -22,8 +22,8 @@ ACC = {"es": {"respuesta": "respuesta con cita", "agendando": "agendando", "rese
 T = {
     "en": {"path": "/", "other": "/es/", "ol": "Español", "title": "Spanish-first WhatsApp + SMS receptionist with booking and human escalation · PP17",
            "desc": "A WhatsApp and SMS receptionist that answers in Spanish or English only from the business's own information, books appointments, texts back missed calls, escalates emergencies to a person and never gives medical or legal advice.",
-           "skip": "Skip to content", "tag": "PP17 · Omnichannel receptionist", "chip": "WhatsApp Cloud API · SMS (Twilio) · missed-call text-back",
-           "h1": "Every missed call is a lost job. This one texts back in Spanish.",
+           "skip": "Skip to content", "tag": "Omnichannel receptionist", "chip": "Built on the WhatsApp Cloud API and SMS (Twilio), with missed-call text-back.",
+           "h1": "AI receptionist for WhatsApp and SMS that texts back missed calls in Spanish",
            "hero": "For Hispanic contractors in Florida, Texas and California, and for dental and real-estate tourism in the Dominican Republic: an assistant that answers on WhatsApp and SMS from your own prices and policies, books visits, and hands emergencies to a person.",
            "cta": "See the conversations", "res_h": "Measured on 235 synthetic conversations",
            "res_p": "145 development conversations (used to tune the rules; first pass: {pp}%), two earlier control sets of 30 whose failures were then fixed (so they are no longer blind) and a fourth control set of 30 written before the latest fix and run for the first time after it. The figures shown are from that fourth set: the honest ones. All conversations go through the real webhook formats with the signature checked.",
@@ -39,8 +39,8 @@ T = {
            "foot": "Jeremy López · Jeiperd Solutions · Dominican Republic (UTC-4)", "book": "Book 15 minutes"},
     "es": {"path": "/es/", "other": "/", "ol": "English", "title": "Recepcionista español-primero por WhatsApp y SMS con reservas y escalado humano · PP17",
            "desc": "Un recepcionista por WhatsApp y SMS que responde en español o inglés solo con la información del negocio, agenda citas, contesta las llamadas perdidas por SMS, escala las urgencias a una persona y nunca da consejo médico ni legal.",
-           "skip": "Saltar al contenido", "tag": "PP17 · Recepcionista omnicanal", "chip": "WhatsApp Cloud API · SMS (Twilio) · respuesta a llamadas perdidas",
-           "h1": "Cada llamada perdida es un trabajo perdido. Este le escribe al cliente en español.",
+           "skip": "Saltar al contenido", "tag": "Recepcionista omnicanal", "chip": "Funciona con la WhatsApp Cloud API y SMS (Twilio), y responde a llamadas perdidas.",
+           "h1": "Recepcionista con IA para WhatsApp y SMS que le escribe en español a cada llamada perdida",
            "hero": "Para contratistas hispanos en Florida, Texas y California, y para el turismo dental e inmobiliario en República Dominicana: un asistente que responde por WhatsApp y SMS con sus precios y políticas, agenda visitas y pasa las urgencias a una persona.",
            "cta": "Ver las conversaciones", "res_h": "Medido en 235 conversaciones sintéticas",
            "res_p": "145 conversaciones de desarrollo (usadas para ajustar las reglas; primera pasada: {pp} %), dos sets de control anteriores de 30 cuyos fallos se corrigieron después (así que ya no son ciegos) y un cuarto set de control de 30 escrito antes del último arreglo y ejecutado por primera vez después. Las cifras mostradas son las de ese cuarto set: las honestas. Todas pasan por los formatos reales de webhook con la firma verificada.",
@@ -80,8 +80,8 @@ def panel(m: dict, t: dict) -> str:
     filas_c = "".join(f"<tr><td>{E(n)}</td><td>{E(c['nombre'] or '')}</td><td>{fecha(c['inicio'])}</td><td>{E(c['estado'])}</td></tr>" for n, p in m["panel"].items() for c in p["citas"])
     filas_e = "".join(f"<tr><td>{E(n)}</td><td>{E(e['canal'])}</td><td>{E(e['motivo'])}</td><td>{E(e['texto'][:90])}</td></tr>" for n, p in m["panel"].items() for e in p["escalados"])
     sinr = "".join(f"<li>{E(x)}</li>" for p in m["panel"].values() for x in p["sin_respuesta"])
-    return (f'<div class="scroll"><table><caption>{t["citas"]}</caption><thead><tr><th scope="col">Negocio</th><th scope="col">Nombre</th><th scope="col">Fecha</th><th scope="col">Estado</th></tr></thead><tbody>{filas_c}</tbody></table></div>'
-            f'<h3 class="h-sub">{t["escal"]}</h3><div class="scroll"><table><caption>{t["escal"]}</caption><thead><tr><th scope="col">Negocio</th><th scope="col">Canal</th><th scope="col">Motivo</th><th scope="col">Mensaje</th></tr></thead><tbody>{filas_e}</tbody></table></div>'
+    return (f'<div class="scroll" tabindex="0" role="region" aria-label="{t["citas"]}"><table><caption>{t["citas"]}</caption><thead><tr><th scope="col">Negocio</th><th scope="col">Nombre</th><th scope="col">Fecha</th><th scope="col">Estado</th></tr></thead><tbody>{filas_c}</tbody></table></div>'
+            f'<h3 class="h-sub">{t["escal"]}</h3><div class="scroll" tabindex="0" role="region" aria-label="{t["escal"]}"><table><caption>{t["escal"]}</caption><thead><tr><th scope="col">Negocio</th><th scope="col">Canal</th><th scope="col">Motivo</th><th scope="col">Mensaje</th></tr></thead><tbody>{filas_e}</tbody></table></div>'
             f'<h3 class="h-sub">{t["sinr"]}</h3><ul>{sinr}</ul>')
 
 
@@ -103,13 +103,13 @@ def page(lang: str, res: dict, m: dict) -> str:
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head>
 <body><a class="skip" href="#main">{t["skip"]}</a>
 <header class="hallmark"><div class="bar"><span class="tag"><span class="burb" aria-hidden="true"></span>{t["tag"]}</span><a href="{t["other"]}" hreflang="{"es" if lang == "en" else "en"}" lang="{"es" if lang == "en" else "en"}">{t["ol"]}</a></div>
-<div class="hero"><span class="chip">{t["chip"]}</span><h1>{t["h1"]}</h1><p>{E(t["hero"])}</p><p><a class="cta" href="#h-tel">{t["cta"]}</a></p></div></header>
+<div class="hero"><h1>{t["h1"]}</h1><p>{E(t["hero"])}</p><p class="chip">{t["chip"]}</p><p><a class="cta" href="#h-tel">{t["cta"]}</a></p></div></header>
 <main id="main" class="wrap">
 <section aria-labelledby="h-res"><h2 id="h-res">{t["res_h"]}</h2><p class="lead">{E(t["res_p"].format(pp=num(res["primera_pasada_desarrollo_pct"])))}</p><div class="stats">{st}</div></section>
 <section aria-labelledby="h-tel"><h2 id="h-tel">{t["tel_h"]}</h2><p class="lead">{E(t["tel_p"])}</p>{telefonos(m, lang)}<p><a href="/media/demo.mp4">{"Video (70 s)"}</a></p></section>
 <section aria-labelledby="h-panel"><h2 id="h-panel">{t["panel_h"]}</h2>{panel(m, t)}</section>
 <section aria-labelledby="h-how"><h2 id="h-how">{t["how_h"]}</h2><ol class="steps">{"".join(f"<li>{E(x)}</li>" for x in t["steps"])}</ol><h3 class="h-sub">{t["dl_h"]}</h3><ul class="descargas">{dl}<li><a href="{REPO}">GitHub</a></li></ul></section>
-<section aria-labelledby="h-price"><h2 id="h-price">{t["price_h"]}</h2><p>{E(t["price"])}</p><p><a class="cta" href="{CAL}">{t["book"]}</a></p></section>
+<section aria-labelledby="h-price"><h2 id="h-price">{t["price_h"]}</h2><p>{E(t["price"])}</p><p><a class="cta sec" href="{CAL}">{t["book"]}</a></p></section>
 <section aria-labelledby="h-note"><h2 id="h-note">{t["note_h"]}</h2><ul class="note">{"".join(f"<li>{E(x)}</li>" for x in t["notes"])}</ul></section>
 </main><footer class="wrap"><p>{t["foot"]} · <a href="mailto:{MAIL}">{MAIL}</a></p></footer></body></html>
 """

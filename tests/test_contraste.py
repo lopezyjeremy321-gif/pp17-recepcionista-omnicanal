@@ -13,7 +13,7 @@ def ratio(a, b):
     return (la + 0.05) / (lb + 0.05)
 
 
-PAIRS = {"texto": ("#111827", "#fbf8f2"), "apagado": ("#3f4652", "#ffffff"), "apagado en arena": ("#3f4652", "#f3ede2"), "enlace": ("#1d4ed8", "#fbf8f2"),
+PAIRS = {"texto": ("#111827", "#f4f5f7"), "apagado": ("#3f4652", "#ffffff"), "apagado en arena": ("#3f4652", "#e8eaee"), "enlace": ("#1d4ed8", "#f4f5f7"),
          "burbuja cliente": ("#111827", "#dcf8c6"), "héroe": ("#f4f8fb", "#071c2c"), "héroe apagado": ("#c4d6e4", "#071c2c"), "chip": ("#fdba8c", "#071c2c"),
          "botón": ("#071c2c", "#fdba8c"), "oscuro texto": ("#eef3f8", "#0a1119"), "oscuro apagado": ("#c2cfdb", "#172433"), "oscuro enlace": ("#a8bfff", "#111b26"),
          "oscuro burbuja cliente": ("#eef3f8", "#14462c"), "oscuro burbuja bot": ("#eef3f8", "#1b2a3a")}
