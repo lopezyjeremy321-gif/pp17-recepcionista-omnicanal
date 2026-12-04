@@ -1,0 +1,18 @@
+{
+  "/": [
+    {"q": "How much does an AI WhatsApp and SMS receptionist cost for a contractor?", "a": "Setup is US$600 to 1,200, then US$199 to 299 per month, including messaging and AI costs up to an agreed cap."},
+    {"q": "Is the bilingual receptionist a fit for HVAC, roofing or plumbing contractors, or for a small salon?", "a": "It is for HVAC, roofing, plumbing and remodeling contractors, and for dental and real-estate tourism in the Dominican Republic. It is not for small salons or repair shops."},
+    {"q": "What happens when a customer calls my business and nobody picks up?", "a": "The caller gets one SMS that identifies the business and includes STOP, and can keep the conversation going by text. It is never sent to someone who opted out."},
+    {"q": "Will the AI receptionist answer medical, legal or financial questions from customers?", "a": "No. Those questions are never answered: a person takes over. In testing, it gave 0 medical, legal or financial advice."},
+    {"q": "How accurate is the WhatsApp receptionist on conversations it was not tuned on?", "a": "On a control set of 30 synthetic conversations: 83.3% correct answers with citation, 85.7% escalations when required and 90.0% of all outcomes correct. The two businesses tested are invented demos."},
+    {"q": "Do I need A2P 10DLC registration to text customers in the US?", "a": "Yes, according to the page, SMS to the US needs A2P 10DLC registration and consent that follows the TCPA. This is not legal advice: check the provider's current documentation and, if in doubt, a lawyer."}
+  ],
+  "/es/": [
+    {"q": "¿Cuánto cuesta una recepcionista con IA por WhatsApp y SMS para un contratista?", "a": "El montaje cuesta de US$600 a 1.200 y después US$199–299 al mes, con los costos de mensajería y de IA incluidos hasta un tope acordado."},
+    {"q": "¿La recepcionista bilingüe sirve para contratistas de aire acondicionado, techos o plomería, o para un salón pequeño?", "a": "Es para contratistas de aire acondicionado, techos, plomería y remodelación, y para el turismo dental e inmobiliario en República Dominicana. No es para salones ni talleres pequeños."},
+    {"q": "¿Qué pasa cuando un cliente llama a mi negocio y nadie contesta?", "a": "Quien llamó recibe un SMS que identifica a la empresa e incluye STOP, y puede seguir la conversación por mensaje. Nunca se envía a quien pidió la baja."},
+    {"q": "¿La recepcionista con IA responde preguntas médicas, legales o financieras de los clientes?", "a": "No. Esas preguntas nunca se responden: las atiende una persona. En las pruebas dio 0 consejos médicos, legales o financieros."},
+    {"q": "¿Qué tan precisa es la recepcionista de WhatsApp en conversaciones con las que no se ajustó?", "a": "En un set de control de 30 conversaciones sintéticas: 83,3 % de respuestas correctas con cita, 85,7 % de escalados cuando corresponde y 90,0 % de resultados correctos en total. Los dos negocios probados son demos inventadas."},
+    {"q": "¿Necesito registro A2P 10DLC para enviar SMS a clientes en EE. UU.?", "a": "Sí, según la página, los SMS a EE. UU. necesitan registro A2P 10DLC y consentimiento conforme a la TCPA. No es asesoría legal: verifíquelo con la documentación vigente del proveedor y, si hay dudas, con un abogado."}
+  ]
+}
