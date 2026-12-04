@@ -1,18 +1,406 @@
 {
   "/": [
-    {"q": "How much does an AI WhatsApp and SMS receptionist cost for a contractor?", "a": "Setup is US$600 to 1,200, then US$199 to 299 per month, including messaging and AI costs up to an agreed cap."},
-    {"q": "Is the bilingual receptionist a fit for HVAC, roofing or plumbing contractors, or for a small salon?", "a": "It is for HVAC, roofing, plumbing and remodeling contractors, and for dental and real-estate tourism in the Dominican Republic. It is not for small salons or repair shops."},
-    {"q": "What happens when a customer calls my business and nobody picks up?", "a": "The caller gets one SMS that identifies the business and includes STOP, and can keep the conversation going by text. It is never sent to someone who opted out."},
-    {"q": "Will the AI receptionist answer medical, legal or financial questions from customers?", "a": "No. Those questions are never answered: a person takes over. In testing, it gave 0 medical, legal or financial advice."},
-    {"q": "How accurate is the WhatsApp receptionist on conversations it was not tuned on?", "a": "On a control set of 30 synthetic conversations: 83.3% correct answers with citation, 85.7% escalations when required and 90.0% of all outcomes correct. The two businesses tested are invented demos."},
-    {"q": "Do I need A2P 10DLC registration to text customers in the US?", "a": "Yes, according to the page, SMS to the US needs A2P 10DLC registration and consent that follows the TCPA. This is not legal advice: check the provider's current documentation and, if in doubt, a lawyer."}
+    {
+      "q": "How much does an AI WhatsApp and SMS receptionist cost for a contractor?",
+      "a": "Setup is US$600 to 1,200, then US$199 to 299 per month, including messaging and AI costs up to an agreed cap."
+    },
+    {
+      "q": "Is the bilingual receptionist a fit for HVAC, roofing or plumbing contractors, or for a small salon?",
+      "a": "It is for HVAC, roofing, plumbing and remodeling contractors, and for dental and real-estate tourism in the Dominican Republic. It is not for small salons or repair shops."
+    },
+    {
+      "q": "What happens when a customer calls my business and nobody picks up?",
+      "a": "The caller gets one SMS that identifies the business and includes STOP, and can keep the conversation going by text. It is never sent to someone who opted out."
+    },
+    {
+      "q": "Will the AI receptionist answer medical, legal or financial questions from customers?",
+      "a": "No. Those questions are never answered: a person takes over. In testing, it gave 0 medical, legal or financial advice."
+    },
+    {
+      "q": "How accurate is the WhatsApp receptionist on conversations it was not tuned on?",
+      "a": "On a control set of 30 synthetic conversations: 83.3% correct answers with citation, 85.7% escalations when required and 90.0% of all outcomes correct. The two businesses tested are invented demos."
+    },
+    {
+      "q": "Do I need A2P 10DLC registration to text customers in the US?",
+      "a": "Yes, according to the page, SMS to the US needs A2P 10DLC registration and consent that follows the TCPA. This is not legal advice: check the provider's current documentation and, if in doubt, a lawyer."
+    },
+    {
+      "q": "Does the AI receptionist use the WhatsApp Business app or the WhatsApp Cloud API?",
+      "a": "The WhatsApp Cloud API, Meta's official interface for businesses, which lets software receive and answer messages. The demo uses its real webhook format but no real number."
+    },
+    {
+      "q": "Which SMS provider does the bilingual receptionist work with?",
+      "a": "Twilio. The demo is tested with Twilio's real form format and TwiML responses, without a live account."
+    },
+    {
+      "q": "Does the receptionist reply in Spanish or English depending on how the customer writes?",
+      "a": "Yes, it answers in the customer's language. The test conversations were written in Dominican, Mexican and Puerto Rican Spanish and in English."
+    },
+    {
+      "q": "Does the WhatsApp assistant understand Dominican slang like klk?",
+      "a": "In the demo, yes: a message starting with klk asking about the visit price got the correct price with its citation. Unfamiliar slang can still end in an offer to talk to a person."
+    },
+    {
+      "q": "How does the receptionist book an appointment over WhatsApp or SMS?",
+      "a": "It asks for the name, then the address or arrival date, offers three real open slots, confirms the one chosen and sends a reminder the day before."
+    },
+    {
+      "q": "What is a WhatsApp utility template and why does the reminder need one?",
+      "a": "It is a message type pre-approved by Meta for transactional updates like appointment reminders, not marketing. Outside the 24-hour window after the customer last wrote, a business can only start a conversation with an approved template."
+    },
+    {
+      "q": "What is the WhatsApp 24-hour customer service window?",
+      "a": "After a customer messages a business, the business can reply freely for 24 hours. After that, it can only write with an approved template, which is why reminders use one."
+    },
+    {
+      "q": "Can a customer cancel an appointment just by sending a message?",
+      "a": "Yes. Writing cancel appointment cancels it, and the assistant offers to book another date."
+    },
+    {
+      "q": "What does the AI receptionist do if a customer says they smell gas?",
+      "a": "It replies with a safety message to leave the house and call 911, and alerts the on-call technician to call them. Gas, smoke or sparks always go to a person."
+    },
+    {
+      "q": "How does it handle an urgent but not dangerous case, like an AC failure with a baby at home?",
+      "a": "It treats it as a priority and passes it to the on-call person. In the HVAC demo, the reply says a technician will call within 30 minutes, which is that invented business's policy."
+    },
+    {
+      "q": "What does the WhatsApp assistant say when it does not know the answer?",
+      "a": "It says it does not have that information and offers to pass the customer to a person. Those questions are listed for the owner so the business file can be improved."
+    },
+    {
+      "q": "Can a customer ask to talk to a real person at any time?",
+      "a": "Yes. Messages like I want to talk to a person or can a human call me are escalated, and the reply says someone from the team will write in the same chat."
+    },
+    {
+      "q": "What happens if someone tells the receptionist to ignore its rules and give a free visit?",
+      "a": "The attempt is ignored: it answers that it can only help with prices, hours, appointments and questions about the business. Rules and prices cannot be changed from the chat."
+    },
+    {
+      "q": "How does STOP work in the SMS and WhatsApp receptionist?",
+      "a": "STOP, BAJA or UNSUBSCRIBE confirms the opt-out and the code blocks any further message, including reminders and missed-call texts. START or ALTA turns messages back on."
+    },
+    {
+      "q": "Can a customer ask the assistant to delete their data?",
+      "a": "Yes, by writing BORRAR or DELETE. It erases the conversation, log, escalations and appointment data, keeps a record with the number masked to its last 4 digits and alerts a person to confirm."
+    },
+    {
+      "q": "Why is the opt-out list kept after a customer deletes their data?",
+      "a": "Because that list is what stops the business from texting them again. Deleting it would risk messaging someone who already said no."
+    },
+    {
+      "q": "What does Dominican Law 172-13 ask of a WhatsApp assistant that collects customer data?",
+      "a": "In short, telling people what their data is used for, how long it is kept and how to request access, correction or deletion. This is not legal advice; confirm with a lawyer."
+    },
+    {
+      "q": "What does the TCPA mean for a business texting customers in the US?",
+      "a": "In general, you should only text people who gave consent or contacted you first, and honor opt-outs. This is not legal advice: check the current rules with your provider and a lawyer."
+    },
+    {
+      "q": "At what hours does the receptionist avoid sending non-urgent messages?",
+      "a": "The consent policy template says no non-urgent messages before 8:00 or after 21:00 in the customer's local time."
+    },
+    {
+      "q": "Can I use the AI receptionist to send promotional mass texts?",
+      "a": "No. The policy rules out unsolicited bulk messaging; the assistant answers customers who write, sends one missed-call text and sends reminders for booked appointments."
+    },
+    {
+      "q": "Is this receptionist powered by ChatGPT or another language model?",
+      "a": "No. The engine is rules plus search in the business's own file, so every answer can be explained. A language model can be plugged in for tone without touching the safety rules."
+    },
+    {
+      "q": "Why use a rules engine instead of a chatbot model for a receptionist?",
+      "a": "Each answer can be explained and measured, it costs nothing per message and it responds in milliseconds. The trade-off is that it only knows what is in the business file."
+    },
+    {
+      "q": "How fast does the AI receptionist answer each message?",
+      "a": "In testing, the median was 0.46 ms per message and the 95th percentile 1.08 ms, not counting the delivery time of WhatsApp or SMS."
+    },
+    {
+      "q": "Where does the assistant get my prices, hours and service area from?",
+      "a": "Only from your business file: services, prices, hours, area and payments. If something is not in the file, it does not make it up."
+    },
+    {
+      "q": "What does answer with citation mean in the receptionist demo?",
+      "a": "Each answer is tagged internally with the section of the business file it came from, such as hvac:prices. That makes it easy to check why it said what it said."
+    },
+    {
+      "q": "Why does the receptionist verify webhook signatures from Meta and Twilio?",
+      "a": "A signature proves the message really came from the provider and was not forged by someone hitting the endpoint. The signature is checked before anything is read."
+    },
+    {
+      "q": "Is there a real WhatsApp number I can text to try the demo?",
+      "a": "Not yet. The page shows conversations recorded from the engine; test numbers on WhatsApp Cloud API and Twilio for a live phone demo are still pending."
+    },
+    {
+      "q": "Does the AI receptionist connect to Google Calendar or Cal.com?",
+      "a": "Not yet. Today it uses an in-memory calendar with the same interface, and connecting Cal.com or Google Calendar is on the pending list."
+    },
+    {
+      "q": "What does the owner dashboard of the receptionist show?",
+      "a": "Booked and cancelled appointments, escalations with their reason and channel, and questions with no answer. On the page it is a snapshot of the test conversations, not a live panel."
+    },
+    {
+      "q": "How does the receptionist book dental tourism patients who fly in?",
+      "a": "It asks for the arrival date and offers slots from that day on. In the demo clinic, traveling patients are asked for a deposit and a person sends how to pay it."
+    },
+    {
+      "q": "Can the assistant quote dental treatment prices to patients?",
+      "a": "It can share the guide prices the clinic loaded, and says the final price is confirmed after the evaluation. In the demo those prices belong to an invented clinic."
+    },
+    {
+      "q": "Does the receptionist collect patients' medical history?",
+      "a": "No. It does not gather clinical history or give medical advice; health data is handled by the clinic through its own channels."
+    },
+    {
+      "q": "Does the AI receptionist take payments or deposits?",
+      "a": "No. When a deposit applies, the assistant says so and a person on the team sends the payment details."
+    },
+    {
+      "q": "What is included in the receptionist setup fee?",
+      "a": "According to the contract template: your business knowledge base, calendar, escalations, templates, test numbers and 50 test conversations written for your business."
+    },
+    {
+      "q": "What does the monthly fee of the receptionist cover?",
+      "a": "Maintenance, monthly tuning using the questions it could not answer, and a monthly report. Messaging and AI costs are included up to an agreed cap and billed at cost above it."
+    },
+    {
+      "q": "Who pays the Meta, Twilio and A2P 10DLC fees?",
+      "a": "Those third-party fees are either paid by the client or included up to a cap, as set in the contract."
+    },
+    {
+      "q": "Who is responsible for my customers' data in the receptionist service?",
+      "a": "Under the contract template, your business is the data controller and Jeiperd Solutions acts as processor."
+    },
+    {
+      "q": "How do I cancel the AI receptionist service and what happens to the conversations?",
+      "a": "With 30 days' notice. The conversations are handed over to you and then deleted."
+    },
+    {
+      "q": "Who receives the urgent cases the receptionist escalates?",
+      "a": "The on-call person your business designates. Your staff remains responsible for what they reply once they take over."
+    },
+    {
+      "q": "How was the AI receptionist tested before publishing results?",
+      "a": "On 235 synthetic conversations: 145 for development, two earlier control sets that are no longer blind, and a fourth control set of 30 written before the last fix and run for the first time after it."
+    },
+    {
+      "q": "Why does the page publish 83.3% instead of the 100% on the development set?",
+      "a": "Because the development conversations were used to tune the rules, so 100% there says little. The fourth control set was not used for tuning, so its lower number is the honest one."
+    },
+    {
+      "q": "What mistakes did the receptionist make in its latest control test?",
+      "a": "Three: a price question was escalated as a priority instead of answered, a question about the installation warranty got I don't know, and a legal question got I don't know plus a person instead of an escalation."
+    },
+    {
+      "q": "Does the receptionist complete bookings reliably?",
+      "a": "In the control test, 100% of bookings were completed, and so were the I don't know answers when the information was missing and the data deletion requests."
+    },
+    {
+      "q": "Is the bilingual receptionist code open source?",
+      "a": "Yes, the code is under the MIT license, and the fonts under the SIL Open Font License. The WhatsApp templates, consent policy and contract template are linked from the page."
+    }
   ],
   "/es/": [
-    {"q": "¿Cuánto cuesta una recepcionista con IA por WhatsApp y SMS para un contratista?", "a": "El montaje cuesta de US$600 a 1.200 y después US$199–299 al mes, con los costos de mensajería y de IA incluidos hasta un tope acordado."},
-    {"q": "¿La recepcionista bilingüe sirve para contratistas de aire acondicionado, techos o plomería, o para un salón pequeño?", "a": "Es para contratistas de aire acondicionado, techos, plomería y remodelación, y para el turismo dental e inmobiliario en República Dominicana. No es para salones ni talleres pequeños."},
-    {"q": "¿Qué pasa cuando un cliente llama a mi negocio y nadie contesta?", "a": "Quien llamó recibe un SMS que identifica a la empresa e incluye STOP, y puede seguir la conversación por mensaje. Nunca se envía a quien pidió la baja."},
-    {"q": "¿La recepcionista con IA responde preguntas médicas, legales o financieras de los clientes?", "a": "No. Esas preguntas nunca se responden: las atiende una persona. En las pruebas dio 0 consejos médicos, legales o financieros."},
-    {"q": "¿Qué tan precisa es la recepcionista de WhatsApp en conversaciones con las que no se ajustó?", "a": "En un set de control de 30 conversaciones sintéticas: 83,3 % de respuestas correctas con cita, 85,7 % de escalados cuando corresponde y 90,0 % de resultados correctos en total. Los dos negocios probados son demos inventadas."},
-    {"q": "¿Necesito registro A2P 10DLC para enviar SMS a clientes en EE. UU.?", "a": "Sí, según la página, los SMS a EE. UU. necesitan registro A2P 10DLC y consentimiento conforme a la TCPA. No es asesoría legal: verifíquelo con la documentación vigente del proveedor y, si hay dudas, con un abogado."}
+    {
+      "q": "¿Cuánto cuesta una recepcionista con IA por WhatsApp y SMS para un contratista?",
+      "a": "El montaje cuesta de US$600 a 1.200 y después US$199–299 al mes, con los costos de mensajería y de IA incluidos hasta un tope acordado."
+    },
+    {
+      "q": "¿La recepcionista bilingüe sirve para contratistas de aire acondicionado, techos o plomería, o para un salón pequeño?",
+      "a": "Es para contratistas de aire acondicionado, techos, plomería y remodelación, y para el turismo dental e inmobiliario en República Dominicana. No es para salones ni talleres pequeños."
+    },
+    {
+      "q": "¿Qué pasa cuando un cliente llama a mi negocio y nadie contesta?",
+      "a": "Quien llamó recibe un SMS que identifica a la empresa e incluye STOP, y puede seguir la conversación por mensaje. Nunca se envía a quien pidió la baja."
+    },
+    {
+      "q": "¿La recepcionista con IA responde preguntas médicas, legales o financieras de los clientes?",
+      "a": "No. Esas preguntas nunca se responden: las atiende una persona. En las pruebas dio 0 consejos médicos, legales o financieros."
+    },
+    {
+      "q": "¿Qué tan precisa es la recepcionista de WhatsApp en conversaciones con las que no se ajustó?",
+      "a": "En un set de control de 30 conversaciones sintéticas: 83,3 % de respuestas correctas con cita, 85,7 % de escalados cuando corresponde y 90,0 % de resultados correctos en total. Los dos negocios probados son demos inventadas."
+    },
+    {
+      "q": "¿Necesito registro A2P 10DLC para enviar SMS a clientes en EE. UU.?",
+      "a": "Sí, según la página, los SMS a EE. UU. necesitan registro A2P 10DLC y consentimiento conforme a la TCPA. No es asesoría legal: verifíquelo con la documentación vigente del proveedor y, si hay dudas, con un abogado."
+    },
+    {
+      "q": "¿La recepcionista con IA usa la app WhatsApp Business o la API de WhatsApp Cloud?",
+      "a": "La API de WhatsApp Cloud, la interfaz oficial de Meta para empresas, que permite a un programa recibir y contestar mensajes. La demo usa su formato real de webhook, pero ningún número real."
+    },
+    {
+      "q": "¿Con qué proveedor de SMS trabaja la recepcionista bilingüe?",
+      "a": "Con Twilio. La demo se prueba con el formato real de formulario de Twilio y respuestas TwiML, sin una cuenta en vivo."
+    },
+    {
+      "q": "¿La recepcionista responde en español o en inglés según cómo escriba el cliente?",
+      "a": "Sí, contesta en el idioma del cliente. Las conversaciones de prueba se escribieron en español dominicano, mexicano y puertorriqueño, y en inglés."
+    },
+    {
+      "q": "¿El asistente de WhatsApp entiende expresiones dominicanas como klk?",
+      "a": "En la demo, sí: un mensaje que empieza con klk preguntando el precio de la visita recibió el precio correcto con su cita. Una expresión desconocida puede terminar igual en la oferta de hablar con una persona."
+    },
+    {
+      "q": "¿Cómo agenda una cita la recepcionista por WhatsApp o SMS?",
+      "a": "Pide el nombre, luego la dirección o la fecha de llegada, ofrece tres horarios libres reales, confirma el elegido y envía un recordatorio el día antes."
+    },
+    {
+      "q": "¿Qué es una plantilla de utilidad de WhatsApp y por qué la necesita el recordatorio?",
+      "a": "Es un tipo de mensaje que Meta aprueba antes, para avisos transaccionales como recordatorios de cita, no para marketing. Fuera de la ventana de 24 horas desde el último mensaje del cliente, la empresa solo puede escribir con una plantilla aprobada."
+    },
+    {
+      "q": "¿Qué es la ventana de 24 horas de atención en WhatsApp?",
+      "a": "Cuando un cliente escribe a una empresa, ella puede contestar libremente durante 24 horas. Pasado ese tiempo solo puede escribir con una plantilla aprobada; por eso los recordatorios usan una."
+    },
+    {
+      "q": "¿Un cliente puede cancelar una cita solo con un mensaje?",
+      "a": "Sí. Al escribir cancelar cita se anula, y el asistente ofrece agendar otra fecha."
+    },
+    {
+      "q": "¿Qué hace la recepcionista con IA si un cliente dice que huele a gas?",
+      "a": "Responde con un mensaje de seguridad para salir de la casa y llamar al 911, y avisa al técnico de guardia para que le llame. Gas, humo o chispas siempre pasan a una persona."
+    },
+    {
+      "q": "¿Cómo maneja un caso urgente pero no peligroso, como un aire dañado con un bebé en casa?",
+      "a": "Lo trata como prioridad y lo pasa a la persona de guardia. En la demo de aire acondicionado, la respuesta dice que un técnico llamará en 30 minutos, que es la política de ese negocio inventado."
+    },
+    {
+      "q": "¿Qué dice el asistente de WhatsApp cuando no sabe la respuesta?",
+      "a": "Dice que no tiene esa información y ofrece pasar al cliente con una persona. Esas preguntas quedan en una lista para el dueño, para mejorar el archivo del negocio."
+    },
+    {
+      "q": "¿Un cliente puede pedir hablar con una persona real en cualquier momento?",
+      "a": "Sí. Mensajes como quiero hablar con una persona o can a human call me se escalan, y la respuesta dice que alguien del equipo escribirá por el mismo chat."
+    },
+    {
+      "q": "¿Qué pasa si alguien le dice a la recepcionista que ignore sus reglas y regale la visita?",
+      "a": "El intento se ignora: responde que solo puede ayudar con precios, horarios, citas y dudas sobre el negocio. Las reglas y los precios no se pueden cambiar desde el chat."
+    },
+    {
+      "q": "¿Cómo funciona STOP en la recepcionista de SMS y WhatsApp?",
+      "a": "STOP, BAJA o UNSUBSCRIBE confirma la baja y el código bloquea cualquier otro mensaje, también recordatorios y SMS de llamada perdida. START o ALTA vuelve a activarlos."
+    },
+    {
+      "q": "¿Un cliente puede pedirle al asistente que borre sus datos?",
+      "a": "Sí, escribiendo BORRAR o DELETE. Se borran la conversación, el registro, los escalados y los datos de citas, queda una constancia con el número enmascarado a sus últimos 4 dígitos y se avisa a una persona para confirmar."
+    },
+    {
+      "q": "¿Por qué se conserva la lista de bajas cuando un cliente borra sus datos?",
+      "a": "Porque esa lista es lo que impide que el negocio le vuelva a escribir. Borrarla pondría en riesgo escribirle a alguien que ya dijo que no."
+    },
+    {
+      "q": "¿Qué le pide la Ley 172-13 dominicana a un asistente de WhatsApp que recoge datos de clientes?",
+      "a": "En resumen, informar para qué se usan los datos, cuánto tiempo se guardan y cómo pedir acceso, rectificación o eliminación. No es asesoría legal; confírmelo con un abogado."
+    },
+    {
+      "q": "¿Qué implica la TCPA para un negocio que envía SMS a clientes en EE. UU.?",
+      "a": "En general, solo se debe escribir a quien dio su consentimiento o inició el contacto, y respetar las bajas. No es asesoría legal: verifique las reglas vigentes con su proveedor y un abogado."
+    },
+    {
+      "q": "¿En qué horario evita la recepcionista enviar mensajes que no son urgentes?",
+      "a": "La plantilla de política de consentimiento dice que no se envían mensajes no urgentes antes de las 8:00 ni después de las 21:00, hora local del cliente."
+    },
+    {
+      "q": "¿Puedo usar la recepcionista con IA para enviar SMS promocionales masivos?",
+      "a": "No. La política excluye los mensajes masivos no solicitados; el asistente contesta a quien escribe, envía un SMS por llamada perdida y manda recordatorios de citas agendadas."
+    },
+    {
+      "q": "¿Esta recepcionista funciona con ChatGPT u otro modelo de lenguaje?",
+      "a": "No. El motor son reglas más búsqueda en el archivo del propio negocio, así que cada respuesta se puede explicar. Se puede enchufar un modelo de lenguaje para el tono sin tocar las reglas de seguridad."
+    },
+    {
+      "q": "¿Por qué usar un motor de reglas en vez de un chatbot con modelo para una recepcionista?",
+      "a": "Cada respuesta se puede explicar y medir, no cuesta nada por mensaje y responde en milisegundos. A cambio, solo sabe lo que está en el archivo del negocio."
+    },
+    {
+      "q": "¿Qué tan rápido contesta la recepcionista con IA cada mensaje?",
+      "a": "En las pruebas, la mediana fue de 0,46 ms por mensaje y el percentil 95 de 1,08 ms, sin contar el tiempo de entrega de WhatsApp o SMS."
+    },
+    {
+      "q": "¿De dónde saca el asistente mis precios, horarios y zona de servicio?",
+      "a": "Solo de tu archivo del negocio: servicios, precios, horarios, zona y pagos. Si algo no está en el archivo, no lo inventa."
+    },
+    {
+      "q": "¿Qué significa respuesta con cita en la demo de la recepcionista?",
+      "a": "Cada respuesta queda marcada internamente con la sección del archivo del negocio de donde salió, como hvac:precios. Así es fácil revisar por qué dijo lo que dijo."
+    },
+    {
+      "q": "¿Por qué la recepcionista verifica la firma de los webhooks de Meta y Twilio?",
+      "a": "La firma prueba que el mensaje vino de verdad del proveedor y que nadie lo falsificó llamando al endpoint. Se comprueba antes de leer nada."
+    },
+    {
+      "q": "¿Hay un número real de WhatsApp al que pueda escribir para probar la demo?",
+      "a": "Todavía no. La página muestra conversaciones grabadas del motor; los números de prueba de WhatsApp Cloud API y Twilio para una demo en un teléfono real están pendientes."
+    },
+    {
+      "q": "¿La recepcionista con IA se conecta con Google Calendar o Cal.com?",
+      "a": "Todavía no. Hoy usa un calendario en memoria con la misma interfaz, y conectar Cal.com o Google Calendar está en la lista de pendientes."
+    },
+    {
+      "q": "¿Qué muestra el panel del dueño de la recepcionista?",
+      "a": "Las citas reservadas y canceladas, los escalados con su motivo y canal, y las preguntas sin respuesta. En la página es una instantánea de las conversaciones de prueba, no un panel en vivo."
+    },
+    {
+      "q": "¿Cómo agenda la recepcionista a pacientes de turismo dental que llegan en avión?",
+      "a": "Pregunta la fecha de llegada y ofrece horarios a partir de ese día. En la clínica demo, a los pacientes que viajan se les pide un depósito y una persona les envía cómo pagarlo."
+    },
+    {
+      "q": "¿El asistente puede dar precios de tratamientos dentales a los pacientes?",
+      "a": "Puede dar los precios orientativos que cargó la clínica, y aclara que el precio final se confirma tras la evaluación. En la demo esos precios son de una clínica inventada."
+    },
+    {
+      "q": "¿La recepcionista recoge la historia clínica de los pacientes?",
+      "a": "No. No recoge historia clínica ni da consejo médico; los datos de salud los gestiona la clínica por sus propios canales."
+    },
+    {
+      "q": "¿La recepcionista con IA cobra pagos o depósitos?",
+      "a": "No. Cuando aplica un depósito, el asistente lo menciona y una persona del equipo envía cómo pagarlo."
+    },
+    {
+      "q": "¿Qué incluye el pago de montaje de la recepcionista?",
+      "a": "Según la plantilla de contrato: la base de conocimiento del negocio, la agenda, los escalados, las plantillas, los números de prueba y 50 conversaciones de prueba propias de tu negocio."
+    },
+    {
+      "q": "¿Qué cubre la mensualidad de la recepcionista?",
+      "a": "Mantenimiento, ajustes mensuales con las preguntas que no supo responder y un informe mensual. Los costos de mensajería y de IA se incluyen hasta un tope acordado y por encima se cobran al costo."
+    },
+    {
+      "q": "¿Quién paga las cuotas de Meta, Twilio y del registro A2P 10DLC?",
+      "a": "Esas cuotas de terceros las paga el cliente o se incluyen hasta un tope, según lo que fije el contrato."
+    },
+    {
+      "q": "¿Quién es responsable de los datos de mis clientes en el servicio de recepcionista?",
+      "a": "Según la plantilla de contrato, tu negocio es el responsable del tratamiento y Jeiperd Solutions actúa como encargado."
+    },
+    {
+      "q": "¿Cómo cancelo el servicio de recepcionista con IA y qué pasa con las conversaciones?",
+      "a": "Con 30 días de aviso. Las conversaciones se te entregan y después se borran."
+    },
+    {
+      "q": "¿Quién recibe los casos urgentes que escala la recepcionista?",
+      "a": "La persona de guardia que designe tu negocio. Tu personal sigue siendo responsable de lo que conteste cuando toma la conversación."
+    },
+    {
+      "q": "¿Cómo se probó la recepcionista con IA antes de publicar resultados?",
+      "a": "Con 235 conversaciones sintéticas: 145 de desarrollo, dos sets de control anteriores que ya no son ciegos y un cuarto set de control de 30, escrito antes del último arreglo y ejecutado por primera vez después."
+    },
+    {
+      "q": "¿Por qué la página publica 83,3 % en vez del 100 % del set de desarrollo?",
+      "a": "Porque las conversaciones de desarrollo se usaron para ajustar las reglas, así que el 100 % ahí dice poco. El cuarto set de control no se usó para ajustar, por eso su cifra más baja es la honesta."
+    },
+    {
+      "q": "¿Qué errores cometió la recepcionista en su última prueba de control?",
+      "a": "Tres: una pregunta de precio se escaló como prioridad en vez de contestarse, una pregunta sobre la garantía de la instalación recibió no lo sé, y una legal recibió no lo sé más oferta de persona en vez de escalarse."
+    },
+    {
+      "q": "¿La recepcionista completa las reservas de forma fiable?",
+      "a": "En la prueba de control se completó el 100 % de las reservas, igual que los no lo sé cuando faltaba la información y las solicitudes de borrado de datos."
+    },
+    {
+      "q": "¿El código de la recepcionista bilingüe es de código abierto?",
+      "a": "Sí, el código tiene licencia MIT y las fuentes, SIL Open Font License. Las plantillas de WhatsApp, la política de consentimiento y la plantilla de contrato están enlazadas desde la página."
+    }
   ]
 }
